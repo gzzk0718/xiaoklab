@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TokenPulse 智价雷达 V4 — AI 订阅 · API 中转 · GPU · Mac 托管</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ==================== MODELGO OBSIDIAN × EMERALD DESIGN SYSTEM ==================== */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0B0D0C;
+    --bg-card: #131615;
+    --bg-card-2: #181C1A;
+    --bg-well: #0E1110;
+    --bg-glass: rgba(11, 13, 12, 0.86);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(255, 255, 255, 0.17);
+    --border-emerald: rgba(74, 222, 128, 0.36);
+    --ink: #F5F7F6;
+    --ink-2: #9CA3AF;
+    --ink-3: #6B7280;
+    --emerald: #4ADE80;
+    --emerald-solid: #22C55E;
+    --emerald-soft: rgba(34, 197, 94, 0.11);
+    --emerald-cta: #DCFCE7;
+    --emerald-cta-ink: #0B0D0C;
+    --amber: #E5B55A;
+    --amber-soft: rgba(245, 158, 11, 0.10);
+    --amber-border: rgba(245, 158, 11, 0.28);
+    --rose: #FB7185;
+    --rose-soft: rgba(244, 63, 94, 0.11);
+    --ad-bg: #0D182B;
+    --ad-border: rgba(217, 164, 65, 0.38);
+    --ad-gold: #E5B552;
+    --ad-muted: #A9BAD1;
+    --hero-glow: radial-gradient(ellipse 62% 46% at 50% 4%, rgba(34, 197, 94, 0.15) 0%, transparent 72%);
+    --arc-border: rgba(74, 222, 128, 0.34);
+    --arc-glow: radial-gradient(ellipse 46% 32% at 50% 0%, rgba(34, 197, 94, 0.16), transparent 72%);
+    --spot-bg: radial-gradient(circle at 85% 0%, rgba(34, 197, 94, 0.12), transparent 58%), #151917;
+    --banner-bg: linear-gradient(125deg, rgba(16, 52, 34, 0.92) 0%, rgba(19, 32, 26, 0.95) 55%, rgba(18, 60, 39, 0.92) 100%);
+    --scrim: #181C1A;
+    --grid-line: rgba(255, 255, 255, 0.06);
+    --dot-color: rgba(255, 255, 255, 0.055);
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #F6F8F7;
+    --bg-card: #FFFFFF;
+    --bg-card-2: #F1F4F2;
+    --bg-well: #F2F5F3;
+    --bg-glass: rgba(246, 248, 247, 0.90);
+    --border: rgba(15, 23, 20, 0.09);
+    --border-hover: rgba(15, 23, 20, 0.20);
+    --border-emerald: rgba(22, 163, 74, 0.38);
+    --ink: #101412;
+    --ink-2: #4B5563;
+    --ink-3: #6B7280;
+    --emerald: #15803D;
+    --emerald-solid: #16A34A;
+    --emerald-soft: rgba(22, 163, 74, 0.09);
+    --emerald-cta: #101412;
+    --emerald-cta-ink: #FFFFFF;
+    --amber: #B45309;
+    --amber-soft: rgba(217, 119, 6, 0.09);
+    --amber-border: rgba(217, 119, 6, 0.28);
+    --rose: #BE123C;
+    --rose-soft: rgba(225, 29, 72, 0.09);
+    --ad-bg: #0E1F38;
+    --ad-border: rgba(217, 164, 65, 0.45);
+    --ad-gold: #E5B552;
+    --ad-muted: #B0C0D6;
+    --hero-glow: radial-gradient(ellipse 62% 46% at 50% 4%, rgba(22, 163, 74, 0.10) 0%, transparent 72%);
+    --arc-border: rgba(22, 163, 74, 0.28);
+    --arc-glow: radial-gradient(ellipse 46% 32% at 50% 0%, rgba(22, 163, 74, 0.09), transparent 72%);
+    --spot-bg: radial-gradient(circle at 85% 0%, rgba(22, 163, 74, 0.08), transparent 58%), #FFFFFF;
+    --banner-bg: linear-gradient(125deg, #E8F8EE 0%, #F1FAF4 55%, #E3F6EA 100%);
+    --scrim: #F1F4F2;
+    --grid-line: rgba(15, 23, 20, 0.06);
+    --dot-color: rgba(15, 23, 20, 0.06);
+  }
+
+  :root {
+    --font-sans: 'Inter', 'PingFang SC', 'Noto Sans SC', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-pill: 9999px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 1216px; margin: 0 auto; padding: 0 24px; }
+  .wrap-narrow { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .dot-grid { background-image: radial-gradient(var(--dot-color) 1px, transparent 1px); background-size: 28px 28px; }
+  :focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  /* ==================== ANNOUNCEMENT BAR & HEADER ==================== */
+  .promo-bar {
+    height: 36px;
+    background: linear-gradient(90deg, #0D2919 0%, #113521 50%, #0D2919 100%);
+    border-bottom: 1px solid rgba(74, 222, 128, 0.16);
+    color: #D1FAE5; font-size: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    position: relative; padding: 0 36px;
+  }
+  .promo-bar a { color: #86EFAC; font-weight: 600; cursor: pointer; text-decoration: none; }
+  .promo-bar a:hover { text-decoration: underline; }
+  .promo-close { position: absolute; right: 14px; background: none; border: none; color: #86EFAC; opacity: 0.7; cursor: pointer; font-size: 15px; }
+
+  header {
+    position: sticky; top: 0; z-index: 60; height: 64px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 9px; background: none; border: none; color: var(--ink); cursor: pointer; font-family: inherit; }
+  .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald-solid); box-shadow: 0 0 12px rgba(34, 197, 94, 0.6); }
+  .brand-name { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; }
+
+  .nav-links { display: flex; align-items: center; gap: 2px; }
+  .nav-link {
+    background: none; border: none; color: var(--ink-2);
+    font-size: 13.5px; font-weight: 500; padding: 7px 13px; border-radius: var(--r-pill);
+    cursor: pointer; font-family: inherit; transition: color 0.14s, background 0.14s; white-space: nowrap;
+  }
+  .nav-link:hover { color: var(--ink); }
+  .nav-link.active { color: var(--ink); background: var(--bg-card-2); }
+
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    height: 34px; padding: 0 11px; border-radius: var(--r-pill);
+    background: transparent; border: 1px solid var(--border); color: var(--ink-2);
+    font-size: 12px; font-weight: 500; cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .icon-btn:hover { border-color: var(--border-hover); color: var(--ink); }
+  .nav-cta {
+    height: 34px; padding: 0 16px; border-radius: var(--r-pill);
+    background: transparent; border: 1px solid var(--border-emerald); color: var(--emerald);
+    font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .nav-cta:hover { background: var(--emerald-soft); }
+  .hamburger { display: none; }
+
+  .drawer { display: none; position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.62); backdrop-filter: blur(4px); }
+  .drawer.open { display: block; }
+  .drawer-panel { width: 260px; height: 100%; background: var(--bg-card); border-right: 1px solid var(--border); padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .drawer-link { width: 100%; text-align: left; background: none; border: none; color: var(--ink-2); padding: 10px 12px; border-radius: 8px; font-size: 14px; font-family: inherit; cursor: pointer; }
+  .drawer-link.active { background: var(--emerald-soft); color: var(--emerald); font-weight: 600; }
+
+  /* ==================== SHARED PILLS, BUTTONS & SELECTS ==================== */
+  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: var(--r-pill); font-size: 11px; font-weight: 500; white-space: nowrap; }
+  .pill-emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--border-emerald); }
+  .pill-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+  .pill-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(244, 63, 94, 0.25); }
+  .pill-muted { background: rgba(255,255,255,0.04); color: var(--ink-2); border: 1px solid var(--border); }
+  :root[data-theme="light"] .pill-muted { background: #F1F4F2; }
+  .pill-ad { background: var(--ad-gold); color: #0B172A; font-weight: 700; font-size: 10.5px; }
+  .pill-pro { background: var(--emerald-solid); color: #0B0D0C; font-family: var(--font-mono); font-weight: 700; font-size: 10px; letter-spacing: 0.04em; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 18px; border-radius: var(--r-pill); border: 1px solid transparent;
+    font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+    transition: opacity 0.14s, background 0.14s, border-color 0.14s; white-space: nowrap;
+  }
+  .btn-mint { background: var(--emerald-cta); color: var(--emerald-cta-ink); }
+  .btn-mint:hover { opacity: 0.92; }
+  .btn-emerald { background: var(--emerald-solid); color: #0B0D0C; }
+  .btn-emerald:hover { opacity: 0.92; }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--border-hover); }
+  .btn-ghost:hover { background: var(--bg-card-2); }
+  .btn-soft { background: var(--emerald-soft); color: var(--emerald); border-color: var(--border-emerald); }
+  .btn-soft:hover { background: rgba(34, 197, 94, 0.18); }
+  .btn-ad { background: var(--ad-gold); color: #0B172A; font-weight: 700; }
+  .btn-sm { padding: 6px 13px; font-size: 12px; }
+  .btn-lg { height: 50px; padding: 0 32px; font-size: 15px; }
+
+  select.clean-select {
+    line-height: 1.25; padding: 0 12px;
+    background-color: var(--bg-card); border: 1px solid var(--border); color: var(--ink);
+    border-radius: var(--r-sm); font-family: inherit; cursor: pointer; outline: none;
+  }
+  select.clean-select:focus { border-color: var(--border-emerald); }
+
+  .view { display: none; }
+  .view.active { display: block; }
+  .ambient-top { background: var(--hero-glow); padding-top: 38px; padding-bottom: 64px; }
+
+  /* ==================== VIEW 1: HOME (V1 STRUCTURE × MODELGO OBSIDIAN) ==================== */
+  .hero-wrap { position: relative; padding: 72px 0 44px; text-align: center; overflow: hidden; }
+  .hero-glow-layer { position: absolute; inset: -60px 0 auto 0; height: 480px; pointer-events: none; background: var(--hero-glow); }
+  .hero-inner { position: relative; z-index: 2; max-width: 820px; margin: 0 auto; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: var(--r-pill);
+    background: var(--bg-card); border: 1px solid var(--border); font-size: 12px; color: var(--ink-2); margin-bottom: 24px;
+  }
+  .hero-title { font-size: clamp(32px, 5vw, 52px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.18; margin-bottom: 16px; }
+  .hero-title span { color: var(--emerald); }
+  .hero-sub { font-size: 15.5px; color: var(--ink-2); max-width: 590px; margin: 0 auto 28px; line-height: 1.65; }
+
+  .hero-search {
+    max-width: 560px; margin: 0 auto 22px;
+    background: var(--bg-card); border: 1px solid var(--border-hover);
+    border-radius: var(--r-pill); padding: 6px 6px 6px 18px;
+    display: flex; align-items: center; gap: 10px;
+    transition: border-color 0.16s;
+  }
+  .hero-search:focus-within { border-color: var(--border-emerald); }
+  .hero-search input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; color: var(--ink); font-size: 14px; font-family: inherit; }
+  .hero-search input::placeholder { color: var(--ink-3); }
+  .hero-ctas { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+  /* V1 3-Persona Quick-Jump Strip */
+  .triage-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 960px; margin: 40px auto 0; text-align: left; }
+  .triage-pill {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-md);
+    padding: 16px 18px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    transition: border-color 0.16s, background 0.16s;
+  }
+  .triage-pill:hover { border-color: var(--border-emerald); background: var(--bg-card-2); }
+  .triage-pill h4 { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .triage-pill p { font-size: 12px; color: var(--ink-2); }
+
+  .band { padding: 56px 0; }
+  .band-head { text-align: center; max-width: 620px; margin: 0 auto 32px; }
+  .band-eye { font-family: var(--font-mono); font-size: 11px; color: var(--emerald); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+  .band-title { font-size: clamp(24px, 3.2vw, 32px); font-weight: 700; letter-spacing: -0.025em; margin-bottom: 8px; }
+  .band-sub { font-size: 14px; color: var(--ink-2); }
+
+  /* V1 Dual-Row Marquee (Clean ModelGo Flat Cards!) */
+  .marquee-wrap {
+    position: relative; overflow: hidden; padding: 6px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+  .marquee-row { display: flex; gap: 14px; width: max-content; animation: scrollLeft 40s linear infinite; margin-bottom: 14px; }
+  .marquee-row.reverse { animation: scrollRight 44s linear infinite; margin-bottom: 0; }
+  .marquee-wrap:hover .marquee-row { animation-play-state: paused; }
+  @keyframes scrollLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes scrollRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+  .mq-card {
+    width: 278px; flex-shrink: 0;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-md);
+    padding: 16px 18px; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+  }
+  .mq-card:hover { border-color: var(--border-emerald); background: var(--bg-card-2); }
+  .mq-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .mq-vendor { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); font-weight: 500; }
+  .ava-sm { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-mono); font-size: 9px; font-weight: 700; color: #FFF; flex-shrink: 0; }
+  .mq-name { font-size: 14.5px; font-weight: 600; margin-bottom: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mq-price-row { display: flex; justify-content: space-between; align-items: baseline; padding-top: 10px; border-top: 1px solid var(--border); }
+  .mq-price { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--emerald); }
+  .mq-orig { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); text-decoration: line-through; margin-left: 6px; }
+
+  /* V1 Horizon Arc + macOS Tool Showcase (Obsidian Emerald!) */
+  .horizon-arc { height: 76px; position: relative; overflow: hidden; margin: 8px 0 -20px; }
+  .horizon-arc::before {
+    content: ""; position: absolute; left: 50%; top: 18px; transform: translateX(-50%);
+    width: 135%; height: 280px; border-radius: 50%;
+    border-top: 1px solid var(--arc-border);
+    background: var(--arc-glow);
+  }
+  .mac-window {
+    max-width: 960px; margin: 0 auto;
+    background: var(--bg-card); border: 1px solid var(--border-hover); border-radius: var(--r-lg); overflow: hidden;
+  }
+  .mac-chrome {
+    height: 46px; padding: 0 18px; background: var(--bg-well); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .mac-dots { display: flex; gap: 7px; }
+  .mac-dots span { width: 10px; height: 10px; border-radius: 50%; }
+  .mac-tabs { display: flex; gap: 22px; height: 100%; }
+  .mac-tab {
+    background: none; border: none; border-bottom: 2px solid transparent; height: 100%;
+    color: var(--ink-2); font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit;
+  }
+  .mac-tab.active { color: var(--ink); border-bottom-color: var(--emerald); font-weight: 600; }
+  .mac-body { padding: 26px; }
+
+  .calc-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 13px 15px; border-radius: var(--r-sm); background: var(--bg-well);
+    border: 1px solid var(--border); margin-bottom: 10px; cursor: pointer; transition: border-color 0.14s;
+  }
+  .calc-row.selected { border-color: var(--border-emerald); background: var(--emerald-soft); }
+
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; border-top: 1px solid var(--border); padding-top: 40px; margin-top: 48px; }
+  .pillar h3 { font-size: 15.5px; font-weight: 600; margin-bottom: 6px; }
+  .pillar p { font-size: 13px; color: var(--ink-2); line-height: 1.65; }
+
+  /* ==================== VIEW 2: PLAZA (V1 3-CARD SPOTLIGHT × V3 /zh/models) ==================== */
+  .plaza-hero { text-align: center; margin-bottom: 28px; }
+  .plaza-title { font-size: clamp(28px, 3.6vw, 36px); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; }
+  .plaza-trust { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .trust-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--r-pill); background: var(--bg-card); border: 1px solid var(--border); font-size: 12px; color: var(--ink-2); }
+  .trust-chip i { width: 5px; height: 5px; border-radius: 50%; background: var(--emerald); display: inline-block; }
+
+  /* V1 3-Card Spotlight (Calm Obsidian!) */
+  .spotlight-grid { display: grid; grid-template-columns: 1fr 1.18fr 1fr; gap: 16px; align-items: center; margin-bottom: 32px; }
+  .spot-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg);
+    padding: 20px; cursor: pointer; opacity: 0.78; transition: opacity 0.16s, border-color 0.16s;
+  }
+  .spot-card:hover { opacity: 1; border-color: var(--border-hover); }
+  .spot-card.featured {
+    opacity: 1; background: var(--spot-bg); border-color: var(--border-emerald); padding: 24px;
+  }
+
+  .plaza-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .side-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 18px 16px; position: sticky; top: 82px; }
+  .side-group { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .side-group:first-child { padding-top: 0; }
+  .side-group:last-child { border-bottom: none; padding-bottom: 0; }
+  .side-head { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 600; margin-bottom: 10px; }
+  .switch-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+  .toggle-switch { width: 34px; height: 19px; border-radius: 99px; background: rgba(255,255,255,0.14); position: relative; border: none; cursor: pointer; transition: background 0.15s; flex-shrink: 0; }
+  :root[data-theme="light"] .toggle-switch { background: #D1D5DB; }
+  .toggle-switch::after { content: ""; position: absolute; width: 13px; height: 13px; border-radius: 50%; background: #FFF; top: 3px; left: 3px; transition: transform 0.15s; }
+  .toggle-switch.on { background: var(--emerald-solid); }
+  .toggle-switch.on::after { transform: translateX(15px); }
+  .side-check { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--ink-2); padding: 4px 0; cursor: pointer; }
+  .side-check span { display: flex; align-items: center; gap: 8px; }
+  .side-check input { accent-color: var(--emerald-solid); }
+  .side-check em { font-style: normal; font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+
+  .ctrl-row { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+  .search-input { flex: 1; min-width: 220px; height: 40px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 0 14px; color: var(--ink); font-size: 13px; font-family: inherit; outline: none; }
+  .search-input:focus { border-color: var(--border-hover); }
+  .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .cat-pill { height: 32px; padding: 0 14px; border-radius: var(--r-pill); background: transparent; border: 1px solid var(--border); color: var(--ink-2); font-size: 12.5px; font-weight: 500; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; }
+  .cat-pill.active { background: var(--emerald-soft); border-color: var(--border-emerald); color: var(--emerald); }
+  .cat-pill i { font-style: normal; font-family: var(--font-mono); font-size: 11px; opacity: 0.72; }
+
+  .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .m-card {
+    position: relative; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg);
+    padding: 20px; display: flex; flex-direction: column; justify-content: space-between; min-height: 292px;
+    cursor: pointer; overflow: hidden; transition: border-color 0.15s, background 0.15s;
+  }
+  .m-card:hover { border-color: var(--border-emerald); background: var(--bg-card-2); }
+  .m-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .vendor-ava { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: #FFF; }
+  .m-title { font-size: 15.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px; }
+  .m-slug { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); margin-bottom: 10px; }
+  .m-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 38px; margin-bottom: 14px; }
+  .m-tags { display: flex; gap: 6px; margin-bottom: 14px; }
+  .m-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; padding-top: 14px; border-top: 1px solid var(--border); transition: opacity 0.14s; }
+  .spec-lbl { font-size: 11px; color: var(--ink-3); }
+  .spec-val { font-family: var(--font-mono); font-size: 14.5px; font-weight: 600; }
+  .spec-val.win { color: var(--emerald); }
+  .m-card:hover .m-specs, .m-card:focus-within .m-specs { opacity: 0; }
+  .m-hover-bar {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 20px;
+    background: var(--scrim); border-top: 1px solid var(--border);
+    display: flex; gap: 8px; opacity: 0; transform: translateY(6px);
+    transition: opacity 0.15s, transform 0.15s; pointer-events: none;
+  }
+  .m-card:hover .m-hover-bar, .m-card:focus-within .m-hover-bar { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+  /* ==================== VIEW 3: RANKINGS (V3 BENTO + SCATTER + 68px TABLE) ==================== */
+  .rank-subnav { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); margin-bottom: 22px; gap: 12px; flex-wrap: wrap; }
+  .underline-tabs { display: flex; gap: 22px; }
+  .u-tab { background: none; border: none; border-bottom: 2px solid transparent; color: var(--ink-2); font-size: 14px; font-weight: 500; padding: 10px 2px; cursor: pointer; font-family: inherit; margin-bottom: -1px; }
+  .u-tab.active { color: var(--ink); border-bottom-color: var(--emerald); font-weight: 600; }
+  .seg-toggle { display: inline-flex; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-pill); padding: 3px; margin-bottom: 6px; }
+  .seg-btn { border: none; background: transparent; color: var(--ink-2); font-size: 12px; padding: 5px 13px; border-radius: var(--r-pill); cursor: pointer; font-family: inherit; }
+  .seg-btn.active { background: var(--emerald-soft); color: var(--emerald); font-weight: 600; }
+
+  .bento-overview { display: grid; grid-template-columns: 1.75fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .tile { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 20px; }
+  .tile-title { font-size: 15px; font-weight: 600; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .top5-row { display: grid; grid-template-columns: 28px 1.5fr 1fr 140px 56px; align-items: center; gap: 12px; height: 58px; border-bottom: 1px solid var(--border); cursor: pointer; padding: 0 6px; border-radius: 6px; }
+  .top5-row:last-child { border-bottom: none; }
+  .top5-row:hover { background: var(--bg-card-2); }
+  .thin-bar { height: 4px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  :root[data-theme="light"] .thin-bar { background: rgba(0,0,0,0.08); }
+  .thin-bar > span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #22C55E, #86EFAC); }
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; min-height: 118px; }
+  .kpi-card.wide { grid-column: 1 / -1; min-height: 98px; flex-direction: row; align-items: center; }
+  .kpi-lbl { font-size: 12px; color: var(--ink-3); }
+  .kpi-name { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 4px 0; }
+  .kpi-num { font-family: var(--font-mono); font-size: 24px; font-weight: 700; line-height: 1.1; }
+  .kpi-num small { font-size: 11.5px; font-weight: 400; color: var(--ink-3); margin-left: 4px; }
+  .scatter-layout { display: grid; grid-template-columns: 2.2fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .scatter-svg { width: 100%; height: 280px; display: block; }
+  .growth-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+  .growth-row:last-child { border-bottom: none; }
+  .table-shell { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; }
+  th { font-size: 11.5px; font-weight: 500; color: var(--ink-3); text-align: left; padding: 13px 18px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { height: 68px; padding: 10px 18px; border-bottom: 1px solid var(--border); font-size: 13.5px; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--bg-card-2); }
+
+  /* ==================== VIEW 4: COMPARE / STACK TCO (V3 /zh/compare) ==================== */
+  .cmp-hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; margin: 12px 0 44px; }
+  .cmp-h1 { font-size: clamp(32px, 4.4vw, 48px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.18; margin: 8px 0 14px; }
+  .cmp-h1 span { color: var(--emerald); }
+  .cmp-panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 26px; }
+  .cmp-divider { height: 1px; background: var(--border); margin: 20px 0; }
+  .cmp-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cmp-field label { display: block; font-size: 11.5px; color: var(--ink-3); margin-bottom: 6px; }
+  .cmp-field input, .cmp-field select, .cmp-select-lg {
+    width: 100%; height: 46px; background-color: var(--bg-well); border: 1px solid var(--border);
+    border-radius: var(--r-sm); padding: 0 12px; color: var(--ink); font-family: var(--font-mono); font-size: 14px; outline: none;
+  }
+  .cmp-select-lg { font-family: var(--font-sans); font-weight: 500; }
+  .cmp-providers { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 28px; }
+  .cmp-col { padding: 8px 36px 12px; }
+  .cmp-col:first-child { border-right: 1px solid var(--border); padding-left: 0; }
+  .cmp-col:last-child { padding-right: 0; }
+  .cmp-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .cmp-brand-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-family: var(--font-mono); font-weight: 700; }
+  .cmp-brand h3 { font-size: 23px; font-weight: 700; }
+  .cmp-row { display: grid; grid-template-columns: 1.5fr 1fr 0.9fr; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+  .cmp-row.head { font-size: 11.5px; color: var(--ink-3); padding: 8px 0 12px; }
+  .cmp-row .right { text-align: right; font-family: var(--font-mono); }
+  .cmp-row .win-num { color: var(--emerald); font-weight: 600; }
+  .cmp-total-wrap { display: flex; justify-content: space-between; align-items: baseline; padding-top: 20px; }
+  .cmp-total-num { font-family: var(--font-mono); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+  .cmp-total-num.mint { color: var(--emerald); }
+  .savings-banner { background: var(--banner-bg); border: 1px solid var(--border-emerald); border-radius: var(--r-md); padding: 20px 24px; text-align: center; font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+  .savings-banner span { color: var(--emerald); }
+
+  /* ==================== VIEW 5: BUSINESS & PRO (V1 STRUCTURE × MODELGO OBSIDIAN) ==================== */
+  .biz-kpi-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg);
+    overflow: hidden; margin-bottom: 24px;
+  }
+  .biz-kpi { padding: 20px 22px; border-right: 1px solid var(--border); }
+  .biz-kpi:last-child { border-right: none; }
+  .biz-kpi-lbl { font-size: 12px; color: var(--ink-3); margin-bottom: 4px; }
+  .biz-kpi-val { font-family: var(--font-mono); font-size: 26px; font-weight: 700; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .pro-list { list-style: none; display: flex; flex-direction: column; gap: 11px; font-size: 13.5px; color: var(--ink-2); margin: 18px 0 24px; }
+  .pro-list li strong { color: var(--ink); }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12px; color: var(--ink-2); margin-bottom: 5px; }
+  .field input, .field select, .field textarea {
+    width: 100%; height: 40px; background-color: var(--bg-well); border: 1px solid var(--border);
+    border-radius: var(--r-sm); padding: 0 12px; color: var(--ink); font-size: 13px; font-family: inherit; outline: none;
+  }
+  .field textarea { height: auto; min-height: 78px; padding: 10px 12px; resize: vertical; }
+
+  /* Isolated Navy × Gold Ad Strip */
+  .ad-strip {
+    background: var(--ad-bg); border: 1px solid var(--ad-border); border-radius: var(--r-md);
+    padding: 16px 20px; color: #F1F5F9;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .ad-strip .ad-sub { font-size: 12px; color: var(--ad-muted); margin-top: 3px; }
+
+  /* ==================== DETAIL, MODALS & FOOTER ==================== */
+  .anchor-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+  .offer-row { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-md); padding: 18px 22px; display: grid; grid-template-columns: 1.8fr 1.6fr 0.9fr 1fr auto; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); display: none; place-items: center; z-index: 100; padding: 16px; }
+  .modal-bg.open { display: grid; }
+  .modal-box { background: var(--bg-card); border: 1px solid var(--border-hover); border-radius: var(--r-lg); max-width: 440px; width: 100%; padding: 22px; }
+  .toast { position: fixed; bottom: 22px; right: 22px; z-index: 130; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: var(--r-pill); font-size: 12.5px; font-weight: 600; opacity: 0; transform: translateY(8px); pointer-events: none; transition: 0.16s; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3); }
+  .foot-links { display: flex; gap: 18px; }
+  .foot-links button { background: none; border: none; color: var(--ink-2); font-size: 12.5px; cursor: pointer; font-family: inherit; }
+  .foot-links button:hover { color: var(--emerald); }
+
+  @media (max-width: 980px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: inline-flex; }
+    .triage-strip, .spotlight-grid, .plaza-layout, .catalog-grid, .bento-overview, .scatter-layout, .cmp-hero, .cmp-providers, .biz-kpi-strip, .two-col, .pillars, .anchor-3 { grid-template-columns: 1fr; }
+    .side-card { position: static; }
+    .biz-kpi { border-right: none; border-bottom: 1px solid var(--border); }
+    .biz-kpi:last-child { border-bottom: none; }
+    .cmp-col:first-child { border-right: none; border-bottom: 1px solid var(--border); padding: 0 0 24px; margin-bottom: 20px; }
+    .cmp-col:last-child { padding: 0; }
+    .offer-row { grid-template-columns: 1fr; gap: 10px; }
+    .m-card:hover .m-specs { opacity: 1; }
+    .m-hover-bar { opacity: 1; transform: none; position: static; margin: 14px -20px -20px; pointer-events: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== TOP PROMO BAR ==================== -->
+<div class="promo-bar" id="promoBar">
+  <span><strong>Cursor Pro 独享</strong> 今日跌至 ¥89/月（立省 38%）· 已剔除 38 条引流假低价与多计 API</span>
+  <a onclick="openDetail('cursor')">立即比价 →</a>
+  <button class="promo-close" onclick="document.getElementById('promoBar').style.display='none'">×</button>
+</div>
+
+<!-- ==================== STICKY HEADER ==================== -->
+<header>
+  <div class="wrap nav">
+    <button class="brand" onclick="switchView('home')">
+      <span class="brand-dot"></span>
+      <span class="brand-name">TokenPulse</span>
+    </button>
+
+    <nav class="nav-links" aria-label="主导航">
+      <button class="nav-link active" data-view="home" onclick="switchView('home')">首页</button>
+      <button class="nav-link" data-view="plaza" onclick="switchView('plaza')">比价广场</button>
+      <button class="nav-link" data-view="rankings" onclick="switchView('rankings')">实测排行</button>
+      <button class="nav-link" data-view="compare" onclick="switchView('compare')">全栈对比</button>
+      <button class="nav-link" data-view="business" onclick="switchView('business')">商务与 Pro</button>
+      <button class="nav-link" data-view="trust" onclick="switchView('trust')">防坑与入驻</button>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="openCmd()" title="全局搜索">⌘K</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">浅色</button>
+      <button class="nav-cta" onclick="switchView('compare')">算全栈账单</button>
+      <button class="icon-btn hamburger" onclick="toggleDrawer(true)">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" onclick="if(event.target===this)toggleDrawer(false)">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong>TokenPulse</strong>
+      <button class="icon-btn" onclick="toggleDrawer(false)">×</button>
+    </div>
+    <button class="drawer-link active" data-view="home" onclick="switchView('home');toggleDrawer(false)">首页</button>
+    <button class="drawer-link" data-view="plaza" onclick="switchView('plaza');toggleDrawer(false)">比价广场</button>
+    <button class="drawer-link" data-view="rankings" onclick="switchView('rankings');toggleDrawer(false)">实测排行</button>
+    <button class="drawer-link" data-view="compare" onclick="switchView('compare');toggleDrawer(false)">全栈对比</button>
+    <button class="drawer-link" data-view="business" onclick="switchView('business');toggleDrawer(false)">商务与 Pro</button>
+    <button class="drawer-link" data-view="trust" onclick="switchView('trust');toggleDrawer(false)">防坑与入驻</button>
+  </div>
+</div>
+
+<!-- ==================== VIEW 1: HOME (V1 STRUCTURE × MODELGO OBSIDIAN) ==================== -->
+<section id="view-home" class="view active">
+  <div class="hero-wrap dot-grid">
+    <div class="hero-glow-layer"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-eyebrow">
+        <span class="brand-dot" style="width:6px;height:6px;box-shadow:none;"></span>
+        实时追踪 246 家 AI 订阅 · API 中转 · GPU · Mac 托管 · 零自然排名售卖
+      </div>
+
+      <h1 class="hero-title">
+        看穿全网 AI 账单底价，<br/>最多立省 <span>68%</span>
+      </h1>
+
+      <p class="hero-sub">
+        折算支付手续费、对照全球官方低价区、剔除隐藏多计 API 与短命新域名。一处对比「卖铲子」全产业链资源。
+      </p>
+
+      <div class="hero-search">
+        <span style="color:var(--emerald)">⌕</span>
+        <input type="text" id="heroSearch" placeholder="输入 ChatGPT Plus、Claude、4090 或 Mac mini M4…" onkeydown="if(event.key==='Enter')runHeroSearch()" />
+        <button class="btn btn-mint btn-sm" onclick="runHeroSearch()">比价</button>
+      </div>
+
+      <div class="hero-ctas">
+        <button class="btn btn-emerald" onclick="switchView('plaza')">探索比价广场 →</button>
+        <button class="btn btn-ghost" onclick="switchView('compare')">全栈 TCO 配单器</button>
+      </div>
+
+      <div class="triage-strip">
+        <div class="triage-pill" onclick="switchView('plaza');setCat('sub')">
+          <div><h4>订阅新手 · 看官方低价区</h4><p>并排对比裸低价、30 天质保与菲/土区官价</p></div>
+          <span class="mono" style="color:var(--emerald);font-weight:700;">→</span>
+        </div>
+        <div class="triage-pill" onclick="switchView('rankings');setRankCatByName('api')">
+          <div><h4>开发者 · 查 API 验真排行</h4><p>7 天样本量、指纹一致与隐藏多计检测</p></div>
+          <span class="mono" style="color:var(--emerald);font-weight:700;">→</span>
+        </div>
+        <div class="triage-pill" onclick="switchView('compare')">
+          <div><h4>小团队 · 配全栈 AI 账单</h4><p>订阅 + API + GPU + Mac 托管一页算清</p></div>
+          <span class="mono" style="color:var(--emerald);font-weight:700;">→</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dual-Row Smooth Marquee (ModelGo flat cards!) -->
+  <div class="band" style="padding-top:20px;">
+    <div class="wrap">
+      <div class="band-head">
+        <div class="band-eye">LIVE MARKET PULSE</div>
+        <h2 class="band-title">全网真实底价，一眼看清省幅</h2>
+        <p class="band-sub">涵盖订阅、API 中转、GPU 算力与 Mac 托管，点击卡片进入透明比价</p>
+      </div>
+    </div>
+    <div class="marquee-wrap">
+      <div class="marquee-row" id="mqRow1"></div>
+      <div class="marquee-row reverse" id="mqRow2"></div>
+    </div>
+  </div>
+
+  <!-- Horizon Arc + Tabbed macOS Interactive Tool Showcase -->
+  <div class="horizon-arc"></div>
+  <div class="band" style="padding-top:28px;">
+    <div class="wrap">
+      <div class="band-head">
+        <div class="band-eye">INTERACTIVE TOOLS</div>
+        <h2 class="band-title">不止比价，更能算账与验真</h2>
+        <p class="band-sub">勾选常用订阅实时算年省金额，或预览 API 防掺水测速战报卡</p>
+      </div>
+
+      <div class="mac-window">
+        <div class="mac-chrome">
+          <div class="mac-dots">
+            <span style="background:rgba(255,255,255,0.18)"></span>
+            <span style="background:rgba(255,255,255,0.18)"></span>
+            <span style="background:rgba(255,255,255,0.18)"></span>
+          </div>
+          <div class="mac-tabs">
+            <button class="mac-tab active" onclick="switchMacTool('calc', this)">订阅省钱计算器</button>
+            <button class="mac-tab" onclick="switchMacTool('bench', this)">API 防掺水战报卡</button>
+          </div>
+          <span class="mono" style="font-size:11px;color:var(--ink-3);">演示快照</span>
+        </div>
+
+        <div class="mac-body" id="tool-calc">
+          <div class="two-col" style="align-items:center;">
+            <div>
+              <div class="calc-row selected" data-off="144" data-opt="96.5" onclick="recalcHome(this)">
+                <div><strong style="font-size:14px;">ChatGPT Plus</strong><div style="font-size:12px;color:var(--ink-3);">官价 ¥144 → 优选 ¥96.5</div></div>
+                <span class="pill pill-emerald mono">-33%</span>
+              </div>
+              <div class="calc-row selected" data-off="144" data-opt="108" onclick="recalcHome(this)">
+                <div><strong style="font-size:14px;">Claude Pro</strong><div style="font-size:12px;color:var(--ink-3);">官价 ¥144 → 质保 ¥108.0</div></div>
+                <span class="pill pill-emerald mono">-25%</span>
+              </div>
+              <div class="calc-row selected" data-off="144" data-opt="89" onclick="recalcHome(this)">
+                <div><strong style="font-size:14px;">Cursor Pro</strong><div style="font-size:12px;color:var(--ink-3);">官价 ¥144 → 独享 ¥89.0</div></div>
+                <span class="pill pill-emerald mono">-38%</span>
+              </div>
+            </div>
+            <div style="background:var(--bg-well);border:1px solid var(--border);border-radius:var(--r-md);padding:28px;text-align:center;">
+              <div style="font-size:12.5px;color:var(--ink-2);margin-bottom:8px;">按当前组合，一年预计可省</div>
+              <div class="mono" style="font-size:44px;font-weight:700;color:var(--emerald);line-height:1.1;" id="homeYearSave">¥1,662</div>
+              <div style="font-size:13px;color:var(--ink-3);margin:10px 0 22px;">
+                月度账单 <s class="mono" id="homeOff">¥432</s> → <strong class="mono" style="color:var(--ink)" id="homeOpt">¥293.5</strong>
+              </div>
+              <button class="btn btn-mint" style="width:100%;" onclick="switchView('compare')">展开全栈配单（含 API / GPU / Mac）→</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mac-body" id="tool-bench" style="display:none;">
+          <div class="two-col" style="align-items:center;">
+            <div>
+              <div style="font-size:15px;font-weight:600;margin-bottom:8px;">切换预设中转站预览验真快照</div>
+              <p style="font-size:13px;color:var(--ink-2);margin-bottom:16px;">演示态不发送真实请求、不接触 API Key；正式版在浏览器本地直连实测。</p>
+              <div class="field">
+                <select class="clean-select" style="width:100%;height:42px;padding:0 12px;" id="macBenchSel" onchange="renderMacBench()">
+                  <option value="relayone">RelayOne 官转（94 分 · 无多计）</option>
+                  <option value="deepgate">DeepGate 企业线（92 分 · 可开票）</option>
+                  <option value="lowprice">LowPriceAPI（39 分 · 多计告警）</option>
+                </select>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="switchView('rankings');setRankCatByName('api')">查看完整 API 实测排行 →</button>
+            </div>
+            <div style="background:var(--ad-bg);border:1px solid var(--border);border-radius:var(--r-md);padding:22px;color:#F1F5F9;" id="macBenchCard"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <h3>含费到手价 + 官方锚点</h3>
+          <p>自动计入微信、支付宝与 USDT 通道手续费，剔除「先找客服」引流假低价，并对照全球官方低价区。</p>
+        </div>
+        <div class="pillar">
+          <h3>统一信用分与防掺水实测</h3>
+          <p>结合 WHOIS 域名年限、质保条款、模型指纹与隐藏多计检测，所有性能数据强制标明样本量 n。</p>
+        </div>
+        <div class="pillar">
+          <h3>不碰交易 · 商业强隔离</h3>
+          <p>自然排序与信用评分不受广告影响；所有置顶与赞助位统一采用深海藏青 × 金色容器强隔离展示。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 2: PLAZA (V1 3-CARD SPOTLIGHT × V3 /zh/models) ==================== -->
+<section id="view-plaza" class="view">
+  <div class="ambient-top">
+    <div class="wrap">
+      <div class="plaza-hero">
+        <h1 class="plaza-title">比价广场</h1>
+        <div class="plaza-trust">
+          <span class="trust-chip"><i></i>含费到手价 · 默认过滤无质保</span>
+          <span class="trust-chip"><i></i>覆盖订阅 / API / GPU / Mac 托管</span>
+          <span class="trust-chip"><i></i>静止零按钮 · 悬停展开操作</span>
+        </div>
+      </div>
+
+      <!-- V1 3-Card Featured Spotlight (Obsidian Emerald!) -->
+      <div class="spotlight-grid">
+        <div class="spot-card" onclick="openDetail('claude')">
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><span style="font-size:12px;color:var(--ink-3);">Anthropic</span><span class="pill pill-emerald mono">省 28%</span></div>
+          <h3 style="font-size:16.5px;font-weight:600;margin-bottom:6px;">Claude Pro 月付直充</h3>
+          <p style="font-size:12.5px;color:var(--ink-2);margin-bottom:14px;">土区官价 ¥112.4 · 质保低至 ¥108</p>
+          <div class="mono" style="font-size:21px;font-weight:700;color:var(--emerald);">¥103.8 <s style="font-size:12px;color:var(--ink-3);font-weight:400;">¥144</s></div>
+        </div>
+
+        <div class="spot-card featured" onclick="openDetail('gpt')">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><span class="pill pill-emerald">本周焦点低价</span><span class="pill pill-amber mono">省 33%</span></div>
+          <h3 style="font-size:20px;font-weight:700;margin-bottom:6px;">ChatGPT Plus 月付直充</h3>
+          <p style="font-size:13px;color:var(--ink-2);margin-bottom:18px;">低于菲区官价（¥102.6），已默认过滤无质保与新域名店铺。</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div><span class="mono" style="font-size:26px;font-weight:700;color:var(--emerald);">¥96.5</span><s class="mono" style="font-size:12.5px;color:var(--ink-3);margin-left:6px;">¥144</s></div>
+            <button class="btn btn-mint btn-sm">查看报价 →</button>
+          </div>
+        </div>
+
+        <div class="spot-card" onclick="openDetail('macm4')">
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><span style="font-size:12px;color:var(--ink-3);">Mac 托管</span><span class="pill pill-amber">全网稀缺</span></div>
+          <h3 style="font-size:16.5px;font-weight:600;margin-bottom:6px;">Mac mini M4 独享</h3>
+          <p style="font-size:12.5px;color:var(--ink-2);margin-bottom:14px;">24GB/512GB · 香港住宅 IP</p>
+          <div class="mono" style="font-size:21px;font-weight:700;color:var(--emerald);">¥369 <span style="font-size:12px;color:var(--ink-3);font-weight:400;">/月</span></div>
+        </div>
+      </div>
+
+      <!-- ModelGo Faceted Sidebar + 3-Col Uniform Grid -->
+      <div class="plaza-layout">
+        <aside class="side-card">
+          <div class="side-group">
+            <div class="switch-row" onclick="toggleSafeOnly()">
+              <span>仅看质保 / 实测 <em class="mono" style="font-style:normal;color:var(--ink-3);font-size:11px;">13</em></span>
+              <button type="button" class="toggle-switch on" id="safeSwitch" aria-label="仅看质保实测"></button>
+            </div>
+          </div>
+          <div class="side-group">
+            <div class="side-head"><span>信用等级</span></div>
+            <label class="side-check"><span><input type="radio" name="creditMin" value="0" checked onchange="renderCatalog()" /> 全部渠道</span><em>16</em></label>
+            <label class="side-check"><span><input type="radio" name="creditMin" value="80" onchange="renderCatalog()" /> 稳健优选 ≥80</span><em>11</em></label>
+            <label class="side-check"><span><input type="radio" name="creditMin" value="60" onchange="renderCatalog()" /> 常规以上 ≥60</span><em>13</em></label>
+          </div>
+          <div class="side-group">
+            <div class="side-head"><span>资源来源</span></div>
+            <label class="side-check"><span><input type="checkbox" class="flt-src" value="official" checked onchange="renderCatalog()" /> 官方 / 商业云</span></label>
+            <label class="side-check"><span><input type="checkbox" class="flt-src" value="verified" checked onchange="renderCatalog()" /> 核验第三方</span></label>
+            <label class="side-check"><span><input type="checkbox" class="flt-src" value="indie" checked onchange="renderCatalog()" /> 个人小微店铺</span></label>
+          </div>
+          <div class="side-group">
+            <div class="side-head"><span>价格上限</span><span class="mono" style="color:var(--ink-3);" id="maxPriceLabel">不限</span></div>
+            <input type="range" style="width:100%;accent-color:var(--emerald-solid);" id="maxPriceRange" min="50" max="1200" step="50" value="1200" oninput="renderCatalog()" />
+          </div>
+        </aside>
+
+        <div>
+          <div class="ctrl-row">
+            <input class="search-input" id="catalogSearch" placeholder="搜索 ChatGPT、Claude、Cursor、4090、Mac mini M4…" oninput="renderCatalog()" />
+            <select class="clean-select" style="height:40px;padding:0 12px;" id="catalogSort" onchange="renderCatalog()">
+              <option value="credit">推荐排序</option>
+              <option value="price">含费价从低到高</option>
+              <option value="save">省幅从高到低</option>
+            </select>
+            <button class="btn btn-soft" style="height:40px;border-radius:8px;" onclick="switchView('rankings')">实测排行 →</button>
+          </div>
+          <div class="cat-pills" id="catPills"></div>
+          <div class="catalog-grid" id="catalogGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 3: RANKINGS (V3 BENTO + SCATTER + 68px TABLE) ==================== -->
+<section id="view-rankings" class="view">
+  <div class="ambient-top">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px;">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
+            <h1 style="font-size:32px;font-weight:700;letter-spacing:-0.03em;">实测排行</h1>
+            <span class="pill pill-muted mono">演示快照 · 2026-12-19</span>
+          </div>
+          <p style="font-size:13.5px;color:var(--ink-2);">以信用分、实测样本量与真实含费成本做跨维度排序</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="switchView('plaza')">返回比价广场 ↗</button>
+      </div>
+
+      <div class="rank-subnav">
+        <div class="underline-tabs">
+          <button class="u-tab active" data-rcat="api" onclick="setRankCat('api', this)">API 中转</button>
+          <button class="u-tab" data-rcat="sub" onclick="setRankCat('sub', this)">AI 订阅</button>
+          <button class="u-tab" data-rcat="gpu" onclick="setRankCat('gpu', this)">GPU 算力</button>
+          <button class="u-tab" data-rcat="mac" onclick="setRankCat('mac', this)">Mac 托管</button>
+        </div>
+        <div class="seg-toggle">
+          <button class="seg-btn active" id="segAll" onclick="setRankScope('all')">全部收录</button>
+          <button class="seg-btn" id="segVerified" onclick="setRankScope('verified')">仅看 ≥80 分优选</button>
+        </div>
+      </div>
+
+      <div class="bento-overview">
+        <div class="tile">
+          <div class="tile-title"><span id="top5Title">API 中转 Top 5</span><span class="mono" style="font-size:11px;color:var(--ink-3);font-weight:400;">信用分 / 100</span></div>
+          <div id="top5List"></div>
+        </div>
+        <div class="kpi-grid" id="rankKpis"></div>
+      </div>
+
+      <div class="scatter-layout">
+        <div class="tile">
+          <div class="tile-title" style="margin-bottom:8px;">
+            <span>多维分析 · 信用分 × 成本</span>
+            <span style="font-size:11.5px;color:var(--ink-3);font-weight:400;">● n≥100 · ○ 样本观察中</span>
+          </div>
+          <svg class="scatter-svg" id="scatterSvg" viewBox="0 0 640 280"></svg>
+        </div>
+        <div class="tile">
+          <div class="tile-title"><span>近 7 日热度变化</span></div>
+          <div id="growthList"></div>
+        </div>
+      </div>
+
+      <div class="tile-title" style="margin-bottom:12px;"><span>完整榜单</span></div>
+      <div class="table-shell">
+        <table>
+          <thead><tr><th>#</th><th>名称 / 来源</th><th>状态</th><th>信用分</th><th>含费价</th><th>样本量</th><th>操作</th></tr></thead>
+          <tbody id="rankTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 4: COMPARE / STACK TCO (V3 /zh/compare) ==================== -->
+<section id="view-compare" class="view">
+  <div class="ambient-top">
+    <div class="wrap-narrow">
+      <div class="cmp-hero">
+        <div>
+          <div style="font-size:12.5px;color:var(--ink-3);margin-bottom:6px;">全栈 AI 账单对比</div>
+          <h1 class="cmp-h1">比较全栈成本，<br/>再决定<span>如何搭配</span></h1>
+          <p style="font-size:15px;color:var(--ink-2);max-width:450px;">输入你的月度用量，一页看清优选组合与官方零售直购的总价差距。</p>
+        </div>
+
+        <div class="cmp-panel">
+          <div style="font-size:12px;color:var(--ink-3);margin-bottom:8px;">场景预设</div>
+          <select class="clean-select cmp-select-lg" id="cmpScenario" onchange="applyCmpScenario()">
+            <option value="indie">独立全栈开发（IDE + API + Mac）</option>
+            <option value="agent">Agent 24h 自动化（高频 API + M4）</option>
+            <option value="media">视觉 / 视频 / 推理（弹性 GPU + API）</option>
+            <option value="team">小团队合规办公（官区 + 可开票专线）</option>
+          </select>
+          <div class="cmp-divider"></div>
+          <div style="font-size:12px;color:var(--ink-3);margin-bottom:10px;">每月用量（你的预估）</div>
+          <div class="cmp-3col">
+            <div class="cmp-field"><label>API 官价 ($)</label><input type="number" id="inApiUsd" value="40" min="0" max="500" oninput="renderCompare()" /></div>
+            <div class="cmp-field"><label>GPU 时长 (h)</label><input type="number" id="inGpuHrs" value="0" min="0" max="720" oninput="renderCompare()" /></div>
+            <div class="cmp-field"><label>选型偏好</label><select class="clean-select" id="inPolicy" onchange="renderCompare()"><option value="balanced">质保均衡</option><option value="cheapest">极限省钱</option><option value="compliant">合规开票</option></select></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px;">
+        <h2 style="font-size:20px;font-weight:700;">预计每月费用</h2>
+        <span class="mono" style="font-size:12px;color:var(--ink-3);">单位：人民币 / 月</span>
+      </div>
+
+      <div class="cmp-providers" id="cmpProviders"></div>
+      <div class="savings-banner" id="cmpSavingsBanner"></div>
+      <div style="text-align:center;color:var(--ink-3);font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:14px;">
+        <p id="cmpFootNote"></p>
+        <button class="btn btn-mint btn-lg" onclick="showToast('已复制全栈配单摘要（演示）')">复制配单方案 ↗</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 5: BUSINESS & PRO (V1 STRUCTURE × MODELGO OBSIDIAN) ==================== -->
+<section id="view-business" class="view">
+  <div class="ambient-top">
+    <div class="wrap">
+      <div style="margin-bottom:26px;">
+        <div class="band-eye" style="text-align:left;">TRANSPARENT PARTNER CENTER</div>
+        <h1 style="font-size:32px;font-weight:700;letter-spacing:-0.025em;margin-bottom:6px;">把你的服务展示给正在比较 AI 价格的人</h1>
+        <p style="font-size:14px;color:var(--ink-2);">公开剔除爬虫后的流量参考；固定席位上限、明码标价自助排期，绝不出售自然排名与信用分。</p>
+      </div>
+
+      <!-- V1 4-KPI Public Traffic Strip -->
+      <div class="biz-kpi-strip">
+        <div class="biz-kpi"><div class="biz-kpi-lbl">近 30 天真实 UV（演示）</div><div class="biz-kpi-val">128,450</div></div>
+        <div class="biz-kpi"><div class="biz-kpi-lbl">商家导流点击</div><div class="biz-kpi-val" style="color:var(--emerald)">79,210</div></div>
+        <div class="biz-kpi"><div class="biz-kpi-lbl">样本店铺参考转化</div><div class="biz-kpi-val">8% – 22%</div></div>
+        <div class="biz-kpi"><div class="biz-kpi-lbl">海外访客占比</div><div class="biz-kpi-val">31.4%</div></div>
+      </div>
+
+      <!-- V1 2-Col: Merchant Pro SaaS + Live WYSIWYG Ad Configurator -->
+      <div class="two-col">
+        <div class="tile" style="border-color:var(--border-emerald);padding:26px;">
+          <span class="pill pill-pro" style="margin-bottom:12px;">MERCHANT PRO SAAS</span>
+          <h3 style="font-size:20px;font-weight:700;margin-bottom:6px;">商家 Pro（不卖排名 · 卖效率）</h3>
+          <div class="mono" style="margin:10px 0 6px;"><span style="font-size:34px;font-weight:700;color:var(--emerald);">¥199</span><span style="font-size:13px;color:var(--ink-3);"> / 年（早鸟示意）</span></div>
+          <ul class="pro-list">
+            <li>✓ <strong>全站永不被同款折叠</strong>，独立成行最大化曝光</li>
+            <li>✓ <strong>每小时高频同步库存与价格</strong>，抢占降价窗口</li>
+            <li>✓ <strong>48h 免排队直通核验</strong>，加速进入公开比价</li>
+            <li>✓ <strong>TG 经营雷达</strong>：断货告警 + 每月「距前三差价」推送</li>
+            <li>✓ <strong>实底 PRO 效率徽章</strong>（不影响 0–100 信用评分）</li>
+          </ul>
+          <button class="btn btn-mint" style="width:100%;" onclick="showToast('演示态：进入商家 Pro 自助开通')">自助开通商家 Pro →</button>
+        </div>
+
+        <div class="tile" style="padding:26px;">
+          <h3 style="font-size:19px;font-weight:700;margin-bottom:6px;">自助隔离广告位配置（所见即所得）</h3>
+          <p style="font-size:13px;color:var(--ink-2);margin-bottom:18px;">所有商业推广固定使用深海藏青 × 金色容器，与自然报价强视觉隔离：</p>
+
+          <div class="two-col" style="gap:10px;margin-bottom:10px;">
+            <div class="field" style="margin:0;">
+              <label>投放位置</label>
+              <select class="clean-select" id="bizSlot" onchange="updateBizPreview()">
+                <option value="sku">热门 SKU 置顶（余 2/3 席）</option>
+                <option value="ann">顶栏优惠公告（余 1 席）</option>
+                <option value="relay">API 排行推荐（余 2/4 席）</option>
+              </select>
+            </div>
+            <div class="field" style="margin:0;">
+              <label>投放周期</label>
+              <select class="clean-select" id="bizDur" onchange="updateBizPreview()">
+                <option value="7">7 天测试</option>
+                <option value="30">30 天包月（省 25%）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:16px;">
+            <label>展示品牌名</label>
+            <input id="bizName" value="极光严选 AI" oninput="updateBizPreview()" />
+          </div>
+
+          <div style="margin-bottom:18px;">
+            <div class="mono" style="font-size:10.5px;color:var(--ink-3);margin-bottom:8px;">LIVE PREVIEW · 真实上线隔离效果</div>
+            <div class="ad-strip">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="pill pill-ad" id="bpTag">置顶广告</span>
+                  <strong id="bpName">极光严选 AI</strong>
+                </div>
+                <div class="ad-sub" id="bpSub">Plus 月付直充 · 30 天质保赔付 · 到手 ¥99.00</div>
+              </div>
+              <button class="btn btn-ad btn-sm">去看看 ↗</button>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:11.5px;color:var(--ink-3);">固定席位 · 审核通过后 5 分钟上线</div>
+              <div class="mono" style="font-size:26px;font-weight:700;color:var(--emerald);" id="bpPrice">¥89.00</div>
+            </div>
+            <button class="btn btn-emerald" onclick="showToast('演示态：已锁定广告席位并进入排期')">立即自助排期 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 6: TRUST & LISTING ==================== -->
+<section id="view-trust" class="view">
+  <div class="ambient-top">
+    <div class="wrap-narrow">
+      <div style="margin-bottom:22px;">
+        <h1 style="font-size:32px;font-weight:700;letter-spacing:-0.025em;margin-bottom:6px;">防坑与入驻</h1>
+        <p style="font-size:14px;color:var(--ink-2);">公开规则、48h 证据申诉，以及个人/小微卖铲子店铺免费收录。</p>
+      </div>
+      <div class="underline-tabs" style="border-bottom:1px solid var(--border);margin-bottom:24px;">
+        <button class="u-tab active" data-ttab="rule" onclick="switchTrust('rule', this)">口径说明</button>
+        <button class="u-tab" data-ttab="appeal" onclick="switchTrust('appeal', this)">证据与 48h 申诉</button>
+        <button class="u-tab" data-ttab="join" onclick="switchTrust('join', this)">免费收录</button>
+      </div>
+
+      <div id="ttab-rule" class="two-col">
+        <div class="tile">
+          <div class="tile-title"><span>0–100 信用分权重</span></div>
+          <div class="growth-row"><span>AI 订阅 / 店铺</span><span style="color:var(--ink-2)">质保 30% · 申诉 30% · 域名 20% · 稳定 20%</span></div>
+          <div class="growth-row"><span>API 中转</span><span style="color:var(--ink-2)">指纹多计 35% · 可用/TTFT 30% · 域名 20% · 透明 15%</span></div>
+          <div class="growth-row"><span>GPU / Mac 托管</span><span style="color:var(--ink-2)">SLA 35% · 计费 25% · 规格网络 25% · 口碑 15%</span></div>
+        </div>
+        <div class="tile">
+          <div class="tile-title"><span>三条核心防坑规则</span></div>
+          <div class="growth-row"><span>剔除假低价</span><span style="color:var(--ink-2)">含「先找客服 / 占位」或偏离中位 &gt;65% 无质保</span></div>
+          <div class="growth-row"><span>样本量透明</span><span class="mono" style="color:var(--ink-2)">Limited &lt;20 · Growing 20–99 · Established ≥100</span></div>
+          <div class="growth-row"><span>商业隔离</span><span style="color:var(--ink-2)">所有广告位固定深蓝金色，绝不影响自然排序</span></div>
+        </div>
+      </div>
+
+      <div id="ttab-appeal" class="two-col" style="display:none;">
+        <div class="tile">
+          <div class="tile-title"><span>提交翻车 / 多计证据</span></div>
+          <form onsubmit="event.preventDefault();showToast('已提交脱敏核验（演示）')">
+            <div class="field"><label>店铺或 API 域名</label><input required placeholder="example.com" /></div>
+            <div class="field"><label>问题类型</label><select class="clean-select"><option>质保拒赔 / 跑路</option><option>API 隐藏多计 / 掺水</option><option>GPU / Mac 配置不符</option></select></div>
+            <div class="field"><label>脱敏说明</label><textarea required placeholder="请勿提交完整卡密或身份证号…"></textarea></div>
+            <button class="btn btn-mint btn-sm" type="submit">提交核验</button>
+          </form>
+        </div>
+        <div class="tile">
+          <div class="tile-title"><span>商家 48h 申诉通道</span></div>
+          <form onsubmit="event.preventDefault();showToast('申诉已登记，承诺 48h 内复核（演示）')">
+            <div class="field"><label>商家域名</label><input required placeholder="yourshop.com" /></div>
+            <div class="field"><label>联系邮箱 / TG</label><input required placeholder="ops@yourshop.com" /></div>
+            <div class="field"><label>补充凭证说明</label><textarea required></textarea></div>
+            <button class="btn btn-ghost btn-sm" type="submit">发起申诉</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="ttab-join" class="tile" style="display:none;max-width:640px;">
+        <div class="tile-title"><span>申请免费收录（覆盖个人与小微卖铲子店铺）</span></div>
+        <form onsubmit="event.preventDefault();showToast('收录申请已提交（演示）')">
+          <div class="two-col">
+            <div class="field"><label>店铺 / 平台名</label><input required placeholder="例如 青松 M4 托管" /></div>
+            <div class="field"><label>品类</label><select class="clean-select"><option>AI 订阅</option><option>API 中转</option><option>GPU 算力</option><option>Mac 托管</option></select></div>
+          </div>
+          <div class="field"><label>公开网址</label><input type="url" required placeholder="https://" /></div>
+          <div class="field"><label>质保 / SLA 简介</label><textarea required></textarea></div>
+          <button class="btn btn-emerald btn-sm" type="submit">提交收录申请</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 7: DETAIL ==================== -->
+<section id="view-detail" class="view">
+  <div class="ambient-top">
+    <div class="wrap-narrow">
+      <button class="btn btn-ghost btn-sm" style="margin-bottom:20px;" onclick="switchView('plaza')">← 返回比价广场</button>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px;">
+        <div>
+          <div style="display:flex;gap:8px;margin-bottom:10px;" id="detPills"></div>
+          <h1 style="font-size:32px;font-weight:700;letter-spacing:-0.025em;" id="detTitle"></h1>
+          <p style="font-size:14px;color:var(--ink-2);margin-top:6px;" id="detDesc"></p>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-ghost btn-sm" onclick="showToast('已为当前标的开启本地降价提醒（演示）')">降价提醒</button>
+          <button class="btn btn-mint btn-sm" id="detGoBtn">直达最低价 ↗</button>
+        </div>
+      </div>
+      <div class="anchor-3" id="detAnchors"></div>
+      <div class="cat-pills" id="detBuckets"></div>
+      <div id="detOffers"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<div class="wrap">
+  <footer>
+    <div><strong>TokenPulse</strong> · 融合原型 V4 · 不参与交易与资金担保</div>
+    <div class="foot-links">
+      <button onclick="switchView('business')">商务与 Pro</button>
+      <button onclick="switchView('trust')">口径与申诉</button>
+      <button onclick="switchView('compare')">全栈对比</button>
+      <span class="mono">演示数据 · 非交易报价</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== MODALS & TOAST ==================== -->
+<div class="modal-bg" id="cmdModal" onclick="if(event.target===this)closeModal('cmdModal')">
+  <div class="modal-box">
+    <input class="search-input" style="width:100%;margin-bottom:12px;" id="cmdInput" placeholder="搜索订阅、API、GPU、Mac 托管…" oninput="renderCmd()" />
+    <div id="cmdList" style="display:flex;flex-direction:column;gap:4px;"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="creditModal" onclick="if(event.target===this)closeModal('creditModal')">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <strong id="cmTitle">信用分明细</strong>
+      <button class="icon-btn" onclick="closeModal('creditModal')">×</button>
+    </div>
+    <div id="cmBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ==================== DATA ====================
+  const ITEMS = [
+    { id:'gpt', cat:'sub', src:'verified', color:'#10A37F', abbr:'GP', name:'ChatGPT Plus 月付直充', slug:'gpt-plus-topup', desc:'支持充自己号，自动折算微信/支付宝手续费，对照菲区官价。', tag:'30天质保', moreTags:'+2', badge:'优选', price:96.5, retail:144, offLow:102.6, offRegion:'菲律宾 iOS', unit:'/月', m1:'含费最低', m2:'质保最低', m2v:'¥96.5', m3:'官方最低区', m3v:'¥102.6', m4:'信用分', credit:91, save:33, safe:true, sampleN:420, costPlot:96.5, growth:'+12%', offers:[
+      { shop:'星辰数字卡网', domain:'14个月', warranty:'30天包赔', desc:'菲区卡密直充 · 自动发货', fee:1.5, price:96.5, credit:91, safe:true },
+      { shop:'云杉补给站', domain:'8个月', warranty:'7天质保', desc:'银行卡代付 · 需登录码', fee:2.8, price:97.8, credit:74, safe:true },
+      { shop:'青灯发卡站', domain:'19天', warranty:'无质保', desc:'共享代充池 · 同源提示', fee:2.0, price:92.0, credit:52, safe:false }
+    ], ad:{ name:'极光严选 AI', desc:'iOS 正规内购直充 · 带账单', price:99.0 } },
+    { id:'claude', cat:'sub', src:'verified', color:'#D97757', abbr:'CL', name:'Claude Pro 月付直充', slug:'claude-pro-topup', desc:'附封号风控说明与土耳其官方低价区实时折算参考。', tag:'30天质保', moreTags:'+1', badge:'热门', price:103.8, retail:144, offLow:112.4, offRegion:'土耳其 Play', unit:'/月', m1:'含费最低', m2:'质保最低', m2v:'¥108.0', m3:'官方最低区', m3v:'¥112.4', m4:'信用分', credit:86, save:28, safe:true, sampleN:290, costPlot:103.8, growth:'+28%', offers:[
+      { shop:'松柏订阅铺', domain:'17个月', warranty:'30天包赔', desc:'iOS 内购直充自己号', fee:2.0, price:108.0, credit:89, safe:true },
+      { shop:'北极卡网', domain:'5个月', warranty:'15天质保', desc:'海外实体卡代付', fee:1.8, price:103.8, credit:78, safe:true },
+      { shop:'野猫速冲', domain:'14天', warranty:'无质保', desc:'成品拼池', fee:3.0, price:89.0, credit:44, safe:false }
+    ], ad:{ name:'松林直充社', desc:'海外实卡直充 · 支持开票', price:112.0 } },
+    { id:'cursor', cat:'sub', src:'verified', color:'#6366F1', abbr:'CU', name:'Cursor Pro 独享月付', slug:'cursor-pro-seat', desc:'程序员主力 AI IDE，今日跌幅 14%，独享账号自动发货。', tag:'独享', moreTags:'+2', badge:'降价', price:89.0, retail:144, offLow:144, offRegion:'美区统一价', unit:'/月', m1:'含费最低', m2:'质保最低', m2v:'¥92.0', m3:'库存', m3v:'21/25', m4:'信用分', credit:88, save:38, safe:true, sampleN:340, costPlot:89.0, growth:'+46%', offers:[
+      { shop:'码农补给站', domain:'13个月', warranty:'30天质保', desc:'独享成品号（可改密）', fee:1.0, price:92.0, credit:88, safe:true },
+      { shop:'灰岩发卡网', domain:'7个月', warranty:'15天质保', desc:'活动席位直充', fee:1.5, price:89.0, credit:81, safe:true }
+    ], ad:null },
+    { id:'gemini', cat:'sub', src:'indie', color:'#2563EB', abbr:'GE', name:'Gemini AI Pro (2TB)', slug:'gemini-ai-pro', desc:'家庭组独立席位，附 2TB 云盘，综合性价比极高。', tag:'家庭席位', moreTags:'+1', badge:'省83%', price:24.9, retail:144, offLow:64.2, offRegion:'土耳其整组', unit:'/月', m1:'含费最低', m2:'质保最低', m2v:'¥28.0', m3:'官方最低区', m3v:'¥64.2', m4:'信用分', credit:84, save:83, safe:true, sampleN:185, costPlot:24.9, growth:'+19%', offers:[
+      { shop:'南风合租社', domain:'16个月', warranty:'30天掉车补', desc:'美区家庭组独立席位', fee:0.9, price:24.9, credit:85, safe:true }
+    ], ad:null },
+    { id:'windsurf', cat:'sub', src:'verified', color:'#0891B2', abbr:'WS', name:'Windsurf Pro 月付', slug:'windsurf-pro', desc:'高性价比 AI IDE 备选，独享账号现货直发。', tag:'独享', moreTags:'+1', badge:'', price:68.0, retail:108, offLow:108, offRegion:'美区统一价', unit:'/月', m1:'含费最低', m2:'质保最低', m2v:'¥72.0', m3:'库存', m3v:'14/18', m4:'信用分', credit:80, save:37, safe:true, sampleN:92, costPlot:68.0, growth:'+9%', offers:[
+      { shop:'码农补给站', domain:'13个月', warranty:'30天质保', desc:'独享账号自动发货', fee:1.0, price:72.0, credit:84, safe:true }
+    ], ad:null },
+    { id:'gpt_trial', cat:'sub', src:'indie', color:'#64748B', abbr:'TR', name:'ChatGPT 试用成品号', slug:'gpt-trial-raw', desc:'极低门槛体验号，普遍短质保或无售后，仅适合临时测试。', tag:'无/短质保', moreTags:'', badge:'风险', price:36.0, retail:144, offLow:102.6, offRegion:'菲律宾 iOS', unit:'/个', m1:'裸最低', m2:'质保最低', m2v:'¥68.0', m3:'域名', m3v:'12天', m4:'信用分', credit:51, save:75, safe:false, sampleN:18, costPlot:36.0, growth:'-14%', offers:[
+      { shop:'零点发卡', domain:'12天', warranty:'无质保', desc:'批量试用号', fee:1.5, price:36.0, credit:42, safe:false }
+    ], ad:null },
+    { id:'relayone', cat:'api', src:'verified', color:'#16A34A', abbr:'R1', name:'RelayOne 官转', slug:'api.relayone.example', desc:'纯官方直连无逆向，模型指纹 12/12 一致，无隐藏多计。', tag:'无多计', moreTags:'+3', badge:'优选', price:1.42, retail:7.2, offLow:7.2, offRegion:'官价 $1', unit:'/$1', m1:'每$1实价', m2:'可用率', m2v:'99.8%', m3:'TTFT / TPS', m3v:'0.68s / 74', m4:'信用分', credit:94, save:80, safe:true, sampleN:1680, costPlot:1.42, growth:'+64%', ttft:'0.68s', tps:'74 t/s', cache:'96%', pad:'0 tok', fp:'12/12', offers:[{ shop:'RelayOne 官网', domain:'15个月', warranty:'余额可退', desc:'综合倍率 0.20x · Cache 96%', fee:0, price:1.42, credit:94, safe:true }], ad:null },
+    { id:'deepgate', cat:'api', src:'official', color:'#059669', abbr:'DG', name:'DeepGate 企业专线', slug:'api.deepgate.example', desc:'高并发稳定企业专线，支持对公开票与 7×24 告警。', tag:'可开票', moreTags:'+2', badge:'企业', price:2.10, retail:7.2, offLow:7.2, offRegion:'官价 $1', unit:'/$1', m1:'每$1实价', m2:'可用率', m2v:'99.9%', m3:'TTFT / TPS', m3v:'0.54s / 81', m4:'信用分', credit:92, save:71, safe:true, sampleN:2410, costPlot:2.10, growth:'+38%', ttft:'0.54s', tps:'81 t/s', cache:'94%', pad:'0 tok', fp:'12/12', offers:[{ shop:'DeepGate 企业线', domain:'20个月', warranty:'SLA 99.9%', desc:'综合倍率 0.29x · 可开票', fee:0, price:2.10, credit:92, safe:true }], ad:null },
+    { id:'cloudbridge', cat:'api', src:'verified', color:'#7C3AED', abbr:'CB', name:'CloudBridge 混转', slug:'api.cloudbridge.example', desc:'含部分逆向线路，适合个人非生产测试场景。', tag:'含逆向', moreTags:'+1', badge:'', price:1.15, retail:7.2, offLow:7.2, offRegion:'官价 $1', unit:'/$1', m1:'每$1实价', m2:'可用率', m2v:'98.6%', m3:'TTFT / TPS', m3v:'1.12s / 62', m4:'信用分', credit:71, save:84, safe:true, sampleN:84, costPlot:1.15, growth:'+5%', ttft:'1.12s', tps:'62 t/s', cache:'88%', pad:'0 tok', fp:'11/12', offers:[{ shop:'CloudBridge', domain:'6个月', warranty:'工单支持', desc:'无多计 · 指纹 11/12', fee:0, price:1.15, credit:71, safe:true }], ad:null },
+    { id:'lowprice', cat:'api', src:'indie', color:'#E11D48', abbr:'LP', name:'LowPriceAPI', slug:'lowprice-api.example', desc:'探针检出隐藏提示词多计 +3.8k Token，不建议大额充值。', tag:'多计+3.8k', moreTags:'+1', badge:'风险', price:0.55, retail:7.2, offLow:7.2, offRegion:'官价 $1', unit:'/$1', m1:'每$1实价', m2:'可用率', m2v:'91.4%', m3:'TTFT', m3v:'2.45s', m4:'信用分', credit:39, save:92, safe:false, sampleN:420, costPlot:0.55, growth:'-41%', ttft:'2.45s', tps:'38 t/s', cache:'41%', pad:'+3.8k', fp:'4/12', offers:[{ shop:'LowPriceAPI', domain:'21天', warranty:'无退款保证', desc:'指纹 4/12 · 检出多计', fee:0, price:0.55, credit:39, safe:false }], ad:null },
+    { id:'gpu4090', cat:'gpu', src:'official', color:'#0EA5E9', abbr:'40', name:'RTX 4090 · AutoCompute', slug:'rtx-4090-24g', desc:'国内直连 24GB 显存，按秒计费，预装 PyTorch / ComfyUI。', tag:'国内直连', moreTags:'+2', badge:'优选', price:1.68, retail:2.8, offLow:2.8, offRegion:'商业均价', unit:'/h', m1:'时租', m2:'720h 折算', m2v:'¥1,210', m3:'在线率', m3v:'99.6%', m4:'信用分', credit:90, save:40, safe:true, sampleN:612, costPlot:1.68, growth:'+22%', offers:[{ shop:'AutoCompute 云', domain:'27个月', warranty:'SLA 99.6%', desc:'24GB 显存 · 秒级启停', fee:0, price:1.68, credit:90, safe:true }], ad:null },
+    { id:'gpua100', cat:'gpu', src:'official', color:'#14B8A6', abbr:'A1', name:'A100 80G · DeepRack', slug:'a100-80g-sxm', desc:'企业级大模型微调/推理节点，支持对公开票与专属内网。', tag:'可开票', moreTags:'+1', badge:'企业', price:6.40, retail:9.8, offLow:9.8, offRegion:'云厂均价', unit:'/h', m1:'时租', m2:'720h 折算', m2v:'¥4,608', m3:'在线率', m3v:'99.7%', m4:'信用分', credit:91, save:35, safe:true, sampleN:320, costPlot:6.40, growth:'+17%', offers:[{ shop:'DeepRack 算力', domain:'17个月', warranty:'SLA 99.7%', desc:'80GB SXM · 可开票', fee:0, price:6.40, credit:91, safe:true }], ad:null },
+    { id:'gpuindie', cat:'gpu', src:'indie', color:'#F59E0B', abbr:'SG', name:'RTX 4090 · 松果算力屋', slug:'songguo-4090-idle', desc:'个人闲置显卡，单价低但样本量少、无人值守存在掉线风险。', tag:'个人闲置', moreTags:'', badge:'观察', price:1.29, retail:2.8, offLow:2.8, offRegion:'商业均价', unit:'/h', m1:'时租', m2:'在线率', m2v:'94.2%', m3:'样本量', m3v:'n=14', m4:'信用分', credit:54, save:54, safe:false, sampleN:14, costPlot:1.29, growth:'-6%', offers:[{ shop:'松果算力屋', domain:'28天', warranty:'无 SLA', desc:'个人闲置 · 需提前预约', fee:0, price:1.29, credit:54, safe:false }], ad:null },
+    { id:'macm4', cat:'mac', src:'verified', color:'#22C55E', abbr:'M4', name:'Mac mini M4 · 青松托管', slug:'mac-mini-m4-24g', desc:'24GB/512GB 独享整机，香港住宅 IP，适合 24h AI Agent 常驻。', tag:'住宅 IP', moreTags:'+2', badge:'稀缺', price:369, retail:520, offLow:520, offRegion:'自购折旧均价', unit:'/月', m1:'含电月付', m2:'形态', m2v:'独享', m3:'SLA', m3v:'99.5%', m4:'信用分', credit:89, save:29, safe:true, sampleN:135, costPlot:369, growth:'+58%', offers:[{ shop:'青松 M4 托管', domain:'14个月', warranty:'2h 硬件重启', desc:'24GB / 512GB · 香港住宅 IP', fee:0, price:369, credit:89, safe:true }], ad:null },
+    { id:'macpro', cat:'mac', src:'official', color:'#10B981', abbr:'MP', name:'M4 Pro · HarborMac', slug:'mac-m4-pro-48g', desc:'东京机房静态公网，48GB/1TB 独享，支持一键远程重装。', tag:'独享整机', moreTags:'+2', badge:'优选', price:629, retail:899, offLow:899, offRegion:'国际托管均价', unit:'/月', m1:'含电月付', m2:'形态', m2v:'独享', m3:'SLA', m3v:'99.8%', m4:'信用分', credit:93, save:30, safe:true, sampleN:218, costPlot:629, growth:'+31%', offers:[{ shop:'HarborMac 机房', domain:'21个月', warranty:'99.8% SLA', desc:'48GB / 1TB · 东京静态 IP', fee:0, price:629, credit:93, safe:true }], ad:null },
+    { id:'macshare', cat:'mac', src:'indie', color:'#94A3B8', abbr:'AS', name:'Mac mini M4 · 阿南个人柜', slug:'anan-m4-shared', desc:'家用宽带动态 IP，虚拟化分片共享，仅适合轻量测试。', tag:'共享分片', moreTags:'', badge:'观察', price:249, retail:499, offLow:499, offRegion:'自购折旧均价', unit:'/月', m1:'含电月付', m2:'形态', m2v:'共享', m3:'SLA', m3v:'无书面', m4:'信用分', credit:62, save:50, safe:true, sampleN:24, costPlot:249, growth:'+4%', offers:[{ shop:'阿南个人柜', domain:'42天', warranty:'微信联系', desc:'16GB/256GB 分片', fee:0, price:249, credit:62, safe:true }], ad:null }
+  ];
+
+  let activeCat = 'all', safeOnly = true, rankCat = 'api', rankScope = 'all', detBucket = 'all', curDetailId = 'gpt';
+
+  // ==================== NAV & THEME ====================
+  function switchView(v) {
+    document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+    document.getElementById('view-' + v).classList.add('active');
+    document.querySelectorAll('[data-view]').forEach(el => el.classList.toggle('active', el.dataset.view === v));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function toggleDrawer(o) { document.getElementById('drawer').classList.toggle('open', o); }
+  function toggleTheme() {
+    const h = document.documentElement;
+    const isDark = h.getAttribute('data-theme') === 'dark';
+    h.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('themeBtn').textContent = isDark ? '深色' : '浅色';
+    renderScatter();
+  }
+  function runHeroSearch() {
+    const q = (document.getElementById('heroSearch').value || '').trim();
+    if (/4090|a100|gpu|算力/i.test(q)) { switchView('plaza'); setCat('gpu'); }
+    else if (/mac|m4|studio|托管/i.test(q)) { switchView('plaza'); setCat('mac'); }
+    else if (/api|relay|中转/i.test(q)) { switchView('plaza'); setCat('api'); }
+    else { document.getElementById('catalogSearch').value = q; switchView('plaza'); setCat('all'); }
+  }
+
+  // ==================== HOME MARQUEE & MAC WINDOW ====================
+  function renderMarquee() {
+    const sample = [
+      ITEMS.find(x=>x.id==='gpt'), ITEMS.find(x=>x.id==='claude'), ITEMS.find(x=>x.id==='cursor'),
+      ITEMS.find(x=>x.id==='relayone'), ITEMS.find(x=>x.id==='gpu4090'), ITEMS.find(x=>x.id==='macm4')
+    ];
+    const build = it => `<div class="mq-card" onclick="openDetail('${it.id}')">
+      <div class="mq-top">
+        <div class="mq-vendor"><span class="ava-sm" style="background:${it.color}">${it.abbr}</span>${it.cat.toUpperCase()}</div>
+        <span class="pill pill-emerald mono">省 ${it.save}%</span>
+      </div>
+      <div class="mq-name">${it.name}</div>
+      <div class="mq-price-row">
+        <div><span class="mq-price">¥${it.price < 10 ? it.price.toFixed(2) : it.price}</span><span class="mq-orig">¥${it.retail < 10 ? it.retail.toFixed(1) : it.retail}</span></div>
+        <span class="mono" style="font-size:11px;color:var(--ink-3);">${it.credit} 分</span>
+      </div>
+    </div>`;
+    document.getElementById('mqRow1').innerHTML = sample.concat(sample).map(build).join('');
+    document.getElementById('mqRow2').innerHTML = sample.slice().reverse().concat(sample.slice().reverse()).map(build).join('');
+  }
+  function switchMacTool(t, btn) {
+    document.querySelectorAll('.mac-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tool-calc').style.display = t === 'calc' ? 'block' : 'none';
+    document.getElementById('tool-bench').style.display = t === 'bench' ? 'block' : 'none';
+    if (t === 'bench') renderMacBench();
+  }
+  function recalcHome(el) {
+    el.classList.toggle('selected');
+    let off = 0, opt = 0;
+    document.querySelectorAll('#tool-calc .calc-row.selected').forEach(r => { off += +r.dataset.off; opt += +r.dataset.opt; });
+    document.getElementById('homeOff').textContent = '¥' + off;
+    document.getElementById('homeOpt').textContent = '¥' + opt.toFixed(1);
+    document.getElementById('homeYearSave').textContent = '¥' + Math.round((off - opt) * 12).toLocaleString();
+  }
+  function renderMacBench() {
+    const id = document.getElementById('macBenchSel').value;
+    const r = ITEMS.find(x => x.id === id);
+    document.getElementById('macBenchCard').innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div><div class="mono" style="font-size:10.5px;color:var(--ad-gold);">DEMO SNAPSHOT · 模拟演示</div><div style="font-size:16px;font-weight:700;">${r.name}</div></div>
+        <span class="pill ${r.safe?'pill-emerald':'pill-rose'} mono">${r.credit} 分 · 指纹 ${r.fp}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;">
+        <div style="background:rgba(255,255,255,0.06);padding:10px;border-radius:8px;"><div style="font-size:11px;color:#A9BAD1;">TTFT</div><div class="mono" style="font-size:15px;font-weight:700;">${r.ttft}</div></div>
+        <div style="background:rgba(255,255,255,0.06);padding:10px;border-radius:8px;"><div style="font-size:11px;color:#A9BAD1;">输出速度</div><div class="mono" style="font-size:15px;font-weight:700;">${r.tps}</div></div>
+        <div style="background:rgba(255,255,255,0.06);padding:10px;border-radius:8px;"><div style="font-size:11px;color:#A9BAD1;">隐藏多计</div><div class="mono" style="font-size:15px;font-weight:700;color:${r.safe?'#4ADE80':'#FB7185'}">${r.pad}</div></div>
+      </div>
+      <div style="font-size:11.5px;color:#A9BAD1;">样本量 n=${r.sampleN} · 不接触真实 Key</div>`;
+  }
+
+  // ==================== PLAZA ====================
+  function toggleSafeOnly() { safeOnly = !safeOnly; document.getElementById('safeSwitch').classList.toggle('on', safeOnly); renderCatalog(); }
+  function setCat(c) { activeCat = c; renderCatPills(); renderCatalog(); }
+  function renderCatPills() {
+    const cats = [
+      { k:'all', l:'全部', n:ITEMS.length },
+      { k:'sub', l:'AI 订阅', n:ITEMS.filter(x=>x.cat==='sub').length },
+      { k:'api', l:'API 中转', n:ITEMS.filter(x=>x.cat==='api').length },
+      { k:'gpu', l:'GPU 算力', n:ITEMS.filter(x=>x.cat==='gpu').length },
+      { k:'mac', l:'Mac 托管', n:ITEMS.filter(x=>x.cat==='mac').length }
+    ];
+    document.getElementById('catPills').innerHTML = cats.map(c =>
+      `<button class="cat-pill ${activeCat===c.k?'active':''}" onclick="setCat('${c.k}')">${c.l}<i>${c.n}</i></button>`
+    ).join('');
+  }
+  function renderCatalog() {
+    const q = (document.getElementById('catalogSearch').value || '').toLowerCase();
+    const minC = +document.querySelector('input[name="creditMin"]:checked').value;
+    const maxP = +document.getElementById('maxPriceRange').value;
+    const sort = document.getElementById('catalogSort').value;
+    const srcs = Array.from(document.querySelectorAll('.flt-src:checked')).map(i => i.value);
+    document.getElementById('maxPriceLabel').textContent = maxP >= 1200 ? '不限' : `≤¥${maxP}`;
+
+    let list = ITEMS.filter(it =>
+      (activeCat === 'all' || it.cat === activeCat) &&
+      (!safeOnly || it.safe) && it.credit >= minC && it.price <= maxP && srcs.includes(it.src) &&
+      (it.name.toLowerCase().includes(q) || it.slug.toLowerCase().includes(q) || it.desc.toLowerCase().includes(q))
+    );
+    if (sort === 'credit') list.sort((a,b) => b.credit - a.credit);
+    if (sort === 'price') list.sort((a,b) => a.price - b.price);
+    if (sort === 'save') list.sort((a,b) => b.save - a.save);
+
+    const grid = document.getElementById('catalogGrid');
+    if (!list.length) { grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:56px 20px;color:var(--ink-2);border:1px dashed var(--border);border-radius:16px;">无匹配资源，试着放宽筛选条件。</div>`; return; }
+    grid.innerHTML = list.map(it => {
+      const bCls = it.badge === '风险' ? 'pill-rose' : (it.badge === '观察' || it.badge === '降价' || it.badge === '省83%' || it.badge === '稀缺' ? 'pill-amber' : 'pill-emerald');
+      return `<article class="m-card" onclick="openDetail('${it.id}')">
+        <div>
+          <div class="m-top"><span class="vendor-ava" style="background:${it.color}">${it.abbr}</span>${it.badge ? `<span class="pill ${bCls}">${it.badge}</span>` : ''}</div>
+          <h3 class="m-title">${it.name}</h3>
+          <div class="m-slug">${it.slug}</div>
+          <p class="m-desc">${it.desc}</p>
+          <div class="m-tags"><span class="pill ${it.safe?'pill-muted':'pill-rose'}">${it.tag}</span>${it.moreTags?`<span class="pill pill-muted mono">${it.moreTags}</span>`:''}</div>
+        </div>
+        <div class="m-specs">
+          <div><div class="spec-lbl">${it.m1}</div><div class="spec-val ${it.safe?'win':''}">¥${it.price<10?it.price.toFixed(2):it.price}<span style="font-size:11px;color:var(--ink-3);font-weight:400;">${it.unit}</span></div></div>
+          <div><div class="spec-lbl">${it.m2}</div><div class="spec-val">${it.m2v}</div></div>
+          <div><div class="spec-lbl">${it.m3}</div><div class="spec-val" style="font-size:13px;color:var(--ink-2);">${it.m3v}</div></div>
+          <div><div class="spec-lbl">${it.m4}</div><div class="spec-val ${it.credit>=80?'win':''}">${it.credit}<span style="font-size:11px;color:var(--ink-3);font-weight:400;">/100</span></div></div>
+        </div>
+        <div class="m-hover-bar" onclick="event.stopPropagation()">
+          <button class="btn btn-emerald btn-sm" style="flex:1;" onclick="openDetail('${it.id}')">查看报价</button>
+          <button class="btn btn-ghost btn-sm" onclick="switchView('compare')">配单</button>
+          <button class="btn btn-ghost btn-sm" onclick="openCredit('${it.id}')">信用</button>
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  // ==================== RANKINGS ====================
+  function setRankCatByName(c) { setRankCat(c, document.querySelector(`[data-rcat="${c}"]`)); }
+  function setRankCat(c, btn) { rankCat = c; document.querySelectorAll('[data-rcat]').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderRankings(); }
+  function setRankScope(s) { rankScope = s; document.getElementById('segAll').classList.toggle('active', s==='all'); document.getElementById('segVerified').classList.toggle('active', s==='verified'); renderRankings(); }
+  function renderRankings() {
+    const labelMap = { api:'API 中转', sub:'AI 订阅', gpu:'GPU 算力', mac:'Mac 托管' };
+    document.getElementById('top5Title').textContent = `${labelMap[rankCat]} Top 5`;
+    let list = ITEMS.filter(x => x.cat === rankCat && (rankScope === 'all' || x.credit >= 80)).sort((a,b) => b.credit - a.credit);
+    if (!list.length) list = ITEMS.filter(x => x.cat === rankCat);
+
+    document.getElementById('top5List').innerHTML = list.slice(0, 5).map((it, i) => `
+      <div class="top5-row" onclick="openDetail('${it.id}')">
+        <span class="mono" style="color:var(--ink-3);font-size:12.5px;">${i+1}</span>
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <span class="vendor-ava" style="width:28px;height:28px;font-size:10px;background:${it.color}">${it.abbr}</span>
+          <div style="min-width:0;"><div style="font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${it.name}</div><div style="font-size:11px;color:var(--ink-3);">${it.slug}</div></div>
+        </div>
+        <div><span class="pill ${it.safe?'pill-emerald':'pill-rose'}">${it.safe?'已核验':'风险预警'}</span></div>
+        <div class="thin-bar"><span style="width:${it.credit}%;${it.credit<60?'background:var(--rose)':''}"></span></div>
+        <div class="mono" style="text-align:right;font-weight:700;color:${it.credit>=80?'var(--emerald)':it.credit<60?'var(--rose)':'var(--ink)'}">${it.credit}</div>
+      </div>`).join('');
+
+    const best = list[0], cheap = list.slice().sort((a,b)=>a.price-b.price)[0], maxN = list.slice().sort((a,b)=>b.sampleN-a.sampleN)[0];
+    const avg = Math.round(list.reduce((s,x)=>s+x.credit,0)/list.length);
+    document.getElementById('rankKpis').innerHTML = `
+      <div class="kpi-card"><div class="kpi-lbl">最高信用分</div><div><div class="kpi-name">${best.name}</div><div class="kpi-num" style="color:var(--emerald)">${best.credit}<small>分</small></div></div></div>
+      <div class="kpi-card"><div class="kpi-lbl">最低含费价</div><div><div class="kpi-name">${cheap.name}</div><div class="kpi-num">¥${cheap.price<10?cheap.price.toFixed(2):cheap.price}<small>${cheap.unit}</small></div></div></div>
+      <div class="kpi-card"><div class="kpi-lbl">最大实测样本</div><div><div class="kpi-name">${maxN.name}</div><div class="kpi-num">${maxN.sampleN}<small>条</small></div></div></div>
+      <div class="kpi-card"><div class="kpi-lbl">平均信用</div><div><div class="kpi-name">${list.length} 个收录项</div><div class="kpi-num">${avg}<small>分</small></div></div></div>
+      <div class="kpi-card wide"><div><div class="kpi-lbl">置信度说明</div><div class="kpi-name" style="margin:4px 0 0;">实心圆 n≥100，空心圆为观察样本</div></div><button class="btn btn-soft btn-sm" onclick="switchView('trust')">查看口径</button></div>`;
+
+    document.getElementById('growthList').innerHTML = list.map(it => `<div class="growth-row"><div style="display:flex;align-items:center;gap:8px;"><span class="ava-sm" style="background:${it.color}">${it.abbr}</span><span>${it.name}</span></div><span class="mono" style="font-weight:600;color:${it.growth.startsWith('+')?'var(--emerald)':'var(--ink-3)'}">${it.growth}</span></div>`).join('');
+    document.getElementById('rankTableBody').innerHTML = list.map((it, i) => `<tr>
+      <td class="mono" style="color:var(--ink-3)">${i+1}</td>
+      <td><div style="font-weight:600;">${it.name}</div><div class="mono" style="font-size:11.5px;color:var(--ink-3);">${it.slug}</div></td>
+      <td><span class="pill ${it.safe?'pill-emerald':'pill-rose'}">${it.safe?it.tag:'风险提示'}</span></td>
+      <td class="mono" style="font-weight:700;color:${it.credit>=80?'var(--emerald)':it.credit<60?'var(--rose)':'var(--ink)'}">${it.credit}</td>
+      <td class="mono">¥${it.price<10?it.price.toFixed(2):it.price}${it.unit}</td>
+      <td class="mono" style="color:var(--ink-2)">${it.sampleN>=100?'Established':it.sampleN>=20?'Growing':'Limited'} · ${it.sampleN}</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="openDetail('${it.id}')">详情 ↗</button></td>
+    </tr>`).join('');
+    renderScatter();
+  }
+  function renderScatter() {
+    const svg = document.getElementById('scatterSvg'); if (!svg) return;
+    const list = ITEMS.filter(x => x.cat === rankCat);
+    const maxC = Math.max(...list.map(x => x.costPlot)) * 1.15;
+    const gridCol = getComputedStyle(document.documentElement).getPropertyValue('--grid-line');
+    const txtCol = getComputedStyle(document.documentElement).getPropertyValue('--ink-3');
+    let lines = '';
+    [40, 60, 80, 100].forEach(v => {
+      const y = 240 - ((v - 30) / 70) * 205;
+      lines += `<line x1="48" y1="${y}" x2="616" y2="${y}" stroke="${gridCol}" stroke-width="1"/><text x="38" y="${y+4}" text-anchor="end" fill="${txtCol}" font-size="11" font-family="JetBrains Mono">${v}</text>`;
+    });
+    const dots = list.map(it => {
+      const x = 68 + (it.costPlot / maxC) * 520;
+      const y = Math.min(238, Math.max(32, 240 - ((it.credit - 30) / 70) * 205));
+      const est = it.sampleN >= 100;
+      const lbl = it.name.includes('·') ? it.name.split('·')[1].trim().split(' ')[0] : it.name.split(' ')[0];
+      return `<g style="cursor:pointer" onclick="openDetail('${it.id}')"><circle cx="${x}" cy="${y}" r="${est?8:7}" fill="${est?it.color:'none'}" stroke="${it.color}" stroke-width="2.2"/><text x="${x}" y="${y-13}" text-anchor="middle" fill="${txtCol}" font-size="10.5">${lbl}</text></g>`;
+    }).join('');
+    svg.innerHTML = `${lines}<text x="330" y="270" text-anchor="middle" fill="${txtCol}" font-size="11">← 更便宜 · 含费成本 (${list[0].unit}) · 更贵 →</text>${dots}`;
+  }
+
+  // ==================== COMPARE / STACK TCO ====================
+  const SC = {
+    indie: { api: 40, gpu: 0, mac: true, subName:'Cursor Pro 独享', subOpt:92, subRetail:144, macName:'Mac mini M4 独享（青松）', macOpt:369, macRetail:520 },
+    agent: { api: 80, gpu: 0, mac: true, subName:'Claude Pro 直充', subOpt:108, subRetail:144, macName:'Mac mini M4 独享（青松）', macOpt:369, macRetail:520 },
+    media: { api: 50, gpu: 120, mac: false, subName:'ChatGPT Plus 直充', subOpt:96.5, subRetail:144, macName:'Mac 托管（未启用）', macOpt:0, macRetail:0 },
+    team:  { api: 150, gpu: 60, mac: true, subName:'ChatGPT Plus 菲区官价', subOpt:102.6, subRetail:144, macName:'M4 Pro 独享（HarborMac）', macOpt:629, macRetail:899 }
+  };
+  function applyCmpScenario() { const s = SC[document.getElementById('cmpScenario').value]; document.getElementById('inApiUsd').value = s.api; document.getElementById('inGpuHrs').value = s.gpu; renderCompare(); }
+  function renderCompare() {
+    const s = SC[document.getElementById('cmpScenario').value];
+    const apiUsd = Math.max(0, +document.getElementById('inApiUsd').value || 0);
+    const gpuHrs = Math.max(0, +document.getElementById('inGpuHrs').value || 0);
+    const policy = document.getElementById('inPolicy').value;
+    const apiRate = policy==='cheapest'?1.15:policy==='compliant'?2.10:1.42;
+    const apiCredit = policy==='cheapest'?71:policy==='compliant'?92:94;
+    const gpuRate = policy==='cheapest'?1.29:1.68;
+    const gpuCredit = policy==='cheapest'?54:90;
+    const optSub = policy==='cheapest'?Math.max(84,s.subOpt-5):s.subOpt;
+    const optApi = +(apiUsd*apiRate).toFixed(1), optGpu = Math.round(gpuHrs*gpuRate);
+    const optMac = s.mac?(policy==='cheapest'?Math.max(249,s.macOpt-120):s.macOpt):0;
+    const optTotal = Math.round(optSub+optApi+optGpu+optMac);
+    const retApi = +(apiUsd*7.2).toFixed(1), retGpu = Math.round(gpuHrs*2.8), retFee = +(s.subRetail*0.03+retApi*0.04).toFixed(1);
+    const retTotal = Math.round(s.subRetail+retApi+retGpu+s.macRetail+retFee);
+    const diff = Math.max(0, retTotal-optTotal), pct = retTotal?((diff/retTotal)*100).toFixed(1):'0.0';
+    const weakest = Math.min(86, apiUsd>0?apiCredit:100, gpuHrs>0?gpuCredit:100, s.mac?(policy==='cheapest'?62:89):100);
+
+    document.getElementById('cmpProviders').innerHTML = `
+      <div class="cmp-col">
+        <div class="cmp-brand"><div class="cmp-brand-ico" style="background:var(--emerald-soft);color:var(--emerald);border:1px solid var(--border-emerald);">TP</div><h3>TokenPulse 优选组合</h3></div>
+        <div class="cmp-row head"><span>资源项</span><span class="right">单价口径</span><span class="right">每月费用</span></div>
+        <div class="cmp-row"><span>${s.subName}</span><span class="right">含费实价</span><span class="right win-num">¥${optSub.toFixed(0)}</span></div>
+        <div class="cmp-row"><span>API 中转（$${apiUsd}）</span><span class="right">¥${apiRate.toFixed(2)}/$1</span><span class="right win-num">¥${optApi.toFixed(0)}</span></div>
+        <div class="cmp-row"><span>弹性 GPU（${gpuHrs}h）</span><span class="right">¥${gpuRate.toFixed(2)}/h</span><span class="right win-num">¥${optGpu}</span></div>
+        <div class="cmp-row"><span>${s.macName}</span><span class="right">${s.mac?'含电与宽带':'—'}</span><span class="right win-num">¥${optMac}</span></div>
+        <div class="cmp-row"><span>平台抽成 / 隐性多计</span><span class="right">0%</span><span class="right win-num">¥0</span></div>
+        <div class="cmp-total-wrap"><span style="font-size:13px;color:var(--ink-2);">每月预计合计</span><span class="cmp-total-num mint">¥${optTotal.toLocaleString()}</span></div>
+      </div>
+      <div class="cmp-col">
+        <div class="cmp-brand"><div class="cmp-brand-ico" style="background:var(--bg-card-2);color:var(--ink-2);border:1px solid var(--border);">RT</div><h3>官方零售 / 常规直购</h3></div>
+        <div class="cmp-row head"><span>资源项</span><span class="right">参考标准</span><span class="right">每月费用</span></div>
+        <div class="cmp-row"><span>美区官方正价订阅</span><span class="right">原价折算</span><span class="right">¥${s.subRetail}</span></div>
+        <div class="cmp-row"><span>官价直连 API（$${apiUsd}）</span><span class="right">¥7.20/$1</span><span class="right">¥${retApi.toFixed(0)}</span></div>
+        <div class="cmp-row"><span>商业云原价 GPU（${gpuHrs}h）</span><span class="right">¥2.80/h</span><span class="right">¥${retGpu}</span></div>
+        <div class="cmp-row"><span>常规托管 / 自购折旧</span><span class="right">${s.mac?'行业均价':'—'}</span><span class="right">¥${s.macRetail}</span></div>
+        <div class="cmp-row"><span>汇率损耗与通道手续费</span><span class="right">约 3–4%</span><span class="right">¥${Math.round(retFee)}</span></div>
+        <div class="cmp-total-wrap"><span style="font-size:13px;color:var(--ink-2);">每月预计合计</span><span class="cmp-total-num">¥${retTotal.toLocaleString()}</span></div>
+      </div>`;
+    document.getElementById('cmpSavingsBanner').innerHTML = `每月少支出 <span>¥${diff.toLocaleString()}</span> · 账单费用降低 <span>${pct}%</span>`;
+    document.getElementById('cmpFootNote').textContent = `木桶最低信用分：${weakest} 分（${weakest>=80?'稳健优选':weakest>=60?'含常规观察项':'建议升级为质保均衡'}） · 年预计节省 ¥${(diff*12).toLocaleString()}`;
+  }
+
+  // ==================== BUSINESS & PRO ====================
+  function updateBizPreview() {
+    const s = document.getElementById('bizSlot').value, d = document.getElementById('bizDur').value;
+    const priceMap = { sku:{7:89,30:269}, ann:{7:299,30:899}, relay:{7:199,30:599} };
+    const tagMap = { sku:'置顶广告', ann:'顶栏公告广告', relay:'API 推荐广告' };
+    const subMap = { sku:'Plus 月付直充 · 30 天质保赔付 · 到手 ¥99.00', ann:'全站顶栏固定 1 席 · 强隔离展示不干扰自然排序', relay:'官转指纹 12/12 · 综合倍率 0.20x · 实时探针' };
+    document.getElementById('bpTag').textContent = tagMap[s];
+    document.getElementById('bpName').textContent = document.getElementById('bizName').value || '你的品牌';
+    document.getElementById('bpSub').textContent = subMap[s];
+    document.getElementById('bpPrice').textContent = '¥' + priceMap[s][d].toFixed(2);
+  }
+
+  // ==================== DETAIL, TRUST & MODALS ====================
+  function openDetail(id) { curDetailId = id; detBucket = 'all'; renderDetail(); switchView('detail'); }
+  function renderDetail() {
+    const it = ITEMS.find(x => x.id === curDetailId) || ITEMS[0];
+    const sorted = it.offers.slice().sort((a,b) => a.price - b.price);
+    document.getElementById('detTitle').textContent = it.name;
+    document.getElementById('detDesc').textContent = it.desc;
+    document.getElementById('detPills').innerHTML = `<span class="pill pill-muted mono">${it.slug}</span><button class="pill ${it.safe?'pill-emerald':'pill-rose'}" style="cursor:pointer;" onclick="openCredit('${it.id}')">${it.credit} 分 · 看明细</button>`;
+    document.getElementById('detGoBtn').onclick = () => showToast(`演示外跳：${sorted[0].shop}`);
+    document.getElementById('detAnchors').innerHTML = `
+      <div class="kpi-card"><div class="kpi-lbl">第三方含费最低</div><div class="kpi-num" style="color:var(--emerald)">¥${it.price<10?it.price.toFixed(2):it.price}<small>${it.unit}</small></div></div>
+      <div class="kpi-card"><div class="kpi-lbl">基准参考（${it.offRegion}）</div><div class="kpi-num">¥${it.offLow<10?it.offLow.toFixed(2):it.offLow}<small>${it.unit}</small></div></div>
+      <div class="kpi-card"><div class="kpi-lbl">美区 / 零售均价</div><div class="kpi-num">¥${it.retail<10?it.retail.toFixed(2):it.retail}<small>省 ${it.save}%</small></div></div>`;
+    document.getElementById('detBuckets').innerHTML = `
+      <button class="cat-pill ${detBucket==='all'?'active':''}" onclick="detBucket='all';renderDetail()">全部报价<i>${sorted.length}</i></button>
+      <button class="cat-pill ${detBucket==='safe'?'active':''}" onclick="detBucket='safe';renderDetail()">仅看质保/实测<i>${sorted.filter(x=>x.safe).length}</i></button>`;
+    const shown = detBucket==='all'?sorted:sorted.filter(x=>x.safe);
+    let html = '';
+    if (it.ad) {
+      html += `<div class="ad-strip" style="margin-bottom:14px;"><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;"><span class="pill pill-ad">置顶广告</span><strong>${it.ad.name}</strong></div><div class="ad-sub">${it.ad.desc} · 不参与自然排序</div></div><div style="display:flex;align-items:center;gap:14px;"><span class="mono" style="font-size:18px;font-weight:700;">¥${it.ad.price.toFixed(2)}</span><button class="btn btn-ad btn-sm" onclick="showToast('演示外跳：${it.ad.name}（广告位）')">去看看 ↗</button></div></div>`;
+    }
+    html += shown.map((o,i) => `<div class="offer-row" style="${o.safe?'':'border-color:rgba(244,63,94,0.35);'}">
+      <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;"><span class="mono" style="color:var(--ink-3)">#${i+1}</span><strong>${o.shop}</strong></div><span class="pill ${o.domain.includes('天')?'pill-amber':'pill-muted'} mono">域名 ${o.domain}</span></div>
+      <div><div style="font-size:13px;">${o.desc}</div><span class="pill ${o.safe?'pill-emerald':'pill-rose'}" style="margin-top:4px;">${o.warranty}</span></div>
+      <div><button class="pill ${o.credit>=80?'pill-emerald':o.credit<60?'pill-rose':'pill-muted'} mono" style="cursor:pointer;font-size:12px;font-weight:700;" onclick="openOfferCredit('${o.shop}',${o.credit},${o.safe},'${o.domain}')">${o.credit} 分</button></div>
+      <div><div class="mono" style="font-size:19px;font-weight:700;color:${o.safe?'var(--emerald)':'var(--ink)'}">¥${o.price<10?o.price.toFixed(2):o.price.toFixed(1)}</div><div class="mono" style="font-size:11px;color:var(--ink-3);">含费 ¥${o.fee}</div></div>
+      <button class="btn ${o.safe?'btn-soft':'btn-ghost'} btn-sm" onclick="showToast('演示外跳：${o.shop}')">直达 ↗</button>
+    </div>`).join('');
+    document.getElementById('detOffers').innerHTML = html;
+  }
+  function switchTrust(t, btn) {
+    document.querySelectorAll('[data-ttab]').forEach(b => b.classList.toggle('active', b.dataset.ttab === t));
+    ['rule','appeal','join'].forEach(k => document.getElementById('ttab-' + k).style.display = k === t ? (k==='join'?'block':'grid') : 'none');
+  }
+  function openOfferCredit(shop, score, safe, domain) {
+    document.getElementById('cmTitle').textContent = `${shop} · 信用明细`;
+    const rows = [['质保 / SLA 条款',safe?Math.min(98,score+2):34],['域名年限（'+domain+'）',safe?Math.min(95,score-1):28],['价格与库存稳定',safe?score:58],['申诉与历史风控',safe?score:46]];
+    document.getElementById('cmBody').innerHTML = rows.map(([l,v]) => `<div style="margin-bottom:14px;"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;"><span style="color:var(--ink-2)">${l}</span><strong class="mono">${v}</strong></div><div class="thin-bar"><span style="width:${v}%;${v<60?'background:var(--rose)':''}"></span></div></div>`).join('') + `<div style="font-size:11.5px;color:var(--ink-3);margin-top:8px;">公开指标加权计算，不受广告投放影响。</div>`;
+    document.getElementById('creditModal').classList.add('open');
+  }
+  function openCredit(id) {
+    const it = ITEMS.find(x => x.id === id) || ITEMS[0];
+    openOfferCredit(it.name, it.credit, it.safe, `样本 n=${it.sampleN}`);
+  }
+  function openCmd() { document.getElementById('cmdModal').classList.add('open'); setTimeout(()=>document.getElementById('cmdInput').focus(), 40); renderCmd(); }
+  function renderCmd() {
+    const q = (document.getElementById('cmdInput').value || '').toLowerCase();
+    const list = ITEMS.filter(x => x.name.toLowerCase().includes(q) || x.slug.toLowerCase().includes(q)).slice(0, 6);
+    document.getElementById('cmdList').innerHTML = list.map(it => `<button class="top5-row" style="grid-template-columns:1fr auto;height:46px;" onclick="closeModal('cmdModal');openDetail('${it.id}')"><span style="text-align:left;font-size:13.5px;">${it.name}</span><span class="mono" style="color:var(--emerald);font-size:12.5px;">¥${it.price}${it.unit}</span></button>`).join('') || '<div style="text-align:center;color:var(--ink-3);padding:12px;">无结果</div>';
+  }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  document.addEventListener('keydown', e => { if ((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmd();} if(e.key==='Escape')['cmdModal','creditModal'].forEach(closeModal); });
+  let tt; function showToast(m) { const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),2400); }
+
+  // INIT
+  renderMarquee();
+  renderCatPills();
+  renderCatalog();
+  renderRankings();
+  renderCompare();
+</script>
+</body>
+</html>
